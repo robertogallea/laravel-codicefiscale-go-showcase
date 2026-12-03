@@ -54,8 +54,14 @@ ENV CODICEFISCALE_SOURCE_MUNICIPALITIES=${ASSETS}/ANPR_archivio_comuni.csv \
 # Changing this value invalidates the layer below, so a refresh
 # (`--build-arg DATASET_REFRESH=...`) downloads the sources again instead of
 # reusing the cached dataset.
+#
+# buildx's docker-container driver (the publish workflow) exports
+# OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=unix:///dev/otel-grpc.sock into every RUN,
+# and the framework refuses to start with a non-http OTLP endpoint, so the
+# build step unsets it.
 ARG DATASET_REFRESH=none
-RUN mkdir -p /app/storage/codicefiscale \
+RUN unset OTEL_EXPORTER_OTLP_TRACES_ENDPOINT OTEL_EXPORTER_OTLP_ENDPOINT \
+    && mkdir -p /app/storage/codicefiscale \
     && echo "dataset refresh: ${DATASET_REFRESH}" \
     && (python3 /usr/local/share/istat-mirror-shim.py 8099 "$ASSETS" & echo $! > /tmp/shim.pid) \
     && for i in $(seq 50); do python3 -c "import socket; socket.create_connection(('127.0.0.1', 8099), 1).close()" 2>/dev/null && break; sleep 0.2; done \
