@@ -1,0 +1,225 @@
+{{template "layouts.app" . -}}
+
+{{define "content"}}
+<div class="grid gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
+    <div class="relative overflow-hidden rounded-2xl border border-filigrana bg-pergamena shadow-[0_18px_40px_-24px_rgba(18,59,44,0.45)] dark:border-filigrana-night dark:bg-pergamena-panel">
+        <div class="flex items-center justify-between bg-bosco px-6 py-3 dark:bg-bosco-night">
+            <span class="font-mono text-[11px] uppercase tracking-[0.3em] text-pergamena/80">{{t "messages.home.card.eyebrow"}}</span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.3em] text-pergamena/80">{{t "messages.home.card.edition" "year" .Year}}</span>
+        </div>
+
+        <div class="px-6 py-8 sm:px-10 sm:py-10">
+            <h1 class="text-3xl font-semibold">{{config.App.Name}}</h1>
+            <p class="mt-2 max-w-lg font-serif text-inchiostro/80 dark:text-avorio/80">{{t "messages.home.tagline"}}</p>
+
+            <script src="/js/birthplace-box.js"></script>
+            <div id="hero-tool" class="mt-8" x-data="{ mode: '{{.Mode}}' }">
+                <div role="tablist" class="flex gap-6 border-b border-filigrana dark:border-filigrana-night">
+                    {{range $tab := list "calculate" "decode"}}
+                        <button
+                            type="button"
+                            role="tab"
+                            class="-mb-px border-b-2 px-1 pb-2 font-medium"
+                            :class="mode === '{{$tab}}' ? 'border-bosco text-bosco dark:border-salvia-bright dark:text-salvia-bright' : 'border-transparent text-salvia hover:text-bosco dark:text-salvia dark:hover:text-salvia-bright'"
+                            :aria-selected="mode === '{{$tab}}'"
+                            @click="mode = '{{$tab}}'"
+                        >{{t (print "messages.hero." $tab ".tab")}}</button>
+                    {{end}}
+                </div>
+
+                <div role="tabpanel" x-show="mode === 'calculate'">
+                    {{block "calculate_panel" .}}
+                    <div id="calculate-panel" class="mt-6">
+                        <form method="post" action="/calculate" hx-post="/calculate" hx-target="#calculate-panel" hx-swap="outerHTML" class="grid max-w-lg gap-4">
+                            <input type="hidden" name="_token" value="{{csrfToken}}">
+
+                            {{range $field := list "first_name" "last_name"}}
+                                <div>
+                                    <label for="calculate-{{$field}}" class="block text-sm font-medium">{{t (print "messages.hero.fields." $field)}}</label>
+                                    <input id="calculate-{{$field}}" name="{{$field}}" type="text" value="{{$.Calculate.Value $field}}" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+                                    {{if index $.Calculate.Errors $field}}<p class="mt-1 text-sm text-timbro dark:text-red-300" role="alert">{{index $.Calculate.Errors $field}}</p>{{end}}
+                                </div>
+                            {{end}}
+
+                            <div>
+                                <label for="calculate-birth_date" class="block text-sm font-medium">{{t "messages.hero.fields.birth_date"}}</label>
+                                <input id="calculate-birth_date" name="birth_date" type="date" value="{{.Calculate.BirthDate}}" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+                                {{if index .Calculate.Errors "birth_date"}}<p class="mt-1 text-sm text-timbro dark:text-red-300" role="alert">{{index .Calculate.Errors "birth_date"}}</p>{{end}}
+                            </div>
+
+                            <fieldset>
+                                <legend class="block text-sm font-medium">{{t "messages.hero.fields.gender"}}</legend>
+                                <div class="mt-1 flex gap-6">
+                                    {{range $option := list (list "M" "gender_male") (list "F" "gender_female")}}
+                                        <label class="flex items-center gap-2">
+                                            <input type="radio" name="gender" value="{{index $option 0}}" {{if eq $.Calculate.Gender (index $option 0)}}checked{{end}}>
+                                            {{t (print "messages.hero.fields." (index $option 1))}}
+                                        </label>
+                                    {{end}}
+                                </div>
+                                {{if index .Calculate.Errors "gender"}}<p class="mt-1 text-sm text-timbro dark:text-red-300" role="alert">{{index .Calculate.Errors "gender"}}</p>{{end}}
+                            </fieldset>
+
+                            {{template "components.birthplace_box" (dict "ID" "calculate-birth_place" "Name" "birth_place_code" "Label" (t "messages.hero.fields.birth_place") "Code" .Calculate.BirthPlaceCode "Text" .Calculate.BirthPlaceLabel "Error" (index .Calculate.Errors "birth_place_code"))}}
+
+                            <div>
+                                <button type="submit" class="rounded-md bg-bosco px-4 py-2 font-medium text-pergamena hover:bg-salvia dark:bg-salvia-bright dark:text-bosco-night">{{t "messages.hero.calculate.submit"}}</button>
+                            </div>
+                        </form>
+
+                        {{if .Calculate.Code}}
+                            <div class="mt-6" data-calculate-result>
+                                {{template "components.breakdown" .Calculate.Code}}
+                                <a
+                                    href="/?mode=decode&amp;cf={{.Calculate.Code}}"
+                                    hx-get="/?mode=decode&amp;cf={{.Calculate.Code}}"
+                                    hx-target="#decode-panel"
+                                    hx-swap="outerHTML"
+                                    hx-push-url="true"
+                                    @click="mode = 'decode'"
+                                    class="mt-3 inline-block text-sm font-medium text-bosco hover:text-salvia dark:text-salvia-bright"
+                                >{{t "messages.hero.calculate.verify"}} &rarr;</a>
+                            </div>
+                        {{end}}
+                    </div>
+                    {{end}}
+                </div>
+
+                <div role="tabpanel" x-show="mode === 'decode'" x-cloak>
+                    {{block "decode_panel" .}}
+                    <div id="decode-panel" class="mt-6">
+                        <form method="get" action="/" hx-get="/" hx-target="#decode-panel" hx-swap="outerHTML" hx-push-url="true" class="grid max-w-lg gap-4">
+                            <input type="hidden" name="mode" value="decode">
+                            {{if .Decode.Matching}}<input type="hidden" name="match" value="1">{{end}}
+                            <div>
+                                <label for="decode-cf" class="block text-sm font-medium">{{t "messages.hero.decode.input"}}</label>
+                                <input id="decode-cf" name="cf" type="text" value="{{.Decode.Input}}" placeholder="{{t "messages.hero.decode.input_placeholder"}}" autocomplete="off" spellcheck="false" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 font-mono uppercase dark:border-filigrana-night dark:bg-bosco-night">
+                            </div>
+                            <div>
+                                <button type="submit" class="rounded-md bg-bosco px-4 py-2 font-medium text-pergamena hover:bg-salvia dark:bg-salvia-bright dark:text-bosco-night">{{t "messages.hero.decode.submit"}}</button>
+                            </div>
+                        </form>
+
+                        {{if .Decode.Error}}
+                            <div class="mt-6 max-w-lg rounded-md border border-timbro bg-timbro/10 px-4 py-3 text-timbro dark:border-red-300 dark:text-red-300" role="alert" data-decode-error>{{.Decode.Error}}</div>
+                        {{else if .Decode.Result}}
+                            <div class="mt-6 space-y-4" data-decode-result>
+                                {{template "components.breakdown" .Decode.Result.Code}}
+                                <dl class="max-w-lg divide-y divide-filigrana text-sm dark:divide-filigrana-night">
+                                    <div class="flex justify-between gap-4 py-2">
+                                        <dt class="text-salvia dark:text-salvia-bright">{{t "messages.decode.result.gender"}}</dt>
+                                        <dd data-decoded="gender">{{t (print "messages.decode.result.gender_" .Decode.Result.Gender)}}</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-4 py-2">
+                                        <dt class="text-salvia dark:text-salvia-bright">{{t "messages.decode.result.birth_date"}}</dt>
+                                        <dd data-decoded="birth_date">{{.Decode.Result.BirthDate}}</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-4 py-2">
+                                        <dt class="text-salvia dark:text-salvia-bright">{{t "messages.decode.result.birth_place"}}</dt>
+                                        <dd data-decoded="birth_place">{{if .Decode.Result.BirthPlace}}{{.Decode.Result.BirthPlace}}{{else}}{{t "messages.decode.result.birth_place_unknown"}}{{end}}</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-4 py-2">
+                                        <dt class="text-salvia dark:text-salvia-bright">{{t "messages.decode.result.omocodia"}}</dt>
+                                        <dd data-decoded="omocodia" data-omocodia="{{.Decode.Result.Omocodia}}">{{if .Decode.Result.Omocodia}}{{t "messages.decode.result.yes"}}{{else}}{{t "messages.decode.result.no"}}{{end}}</dd>
+                                    </div>
+                                </dl>
+                                <div class="max-w-lg" data-match-toggle>
+                                    <a
+                                        href="/?mode=decode&amp;cf={{.Decode.Result.Code}}{{if not .Decode.Matching}}&amp;match=1{{end}}"
+                                        hx-get="/?mode=decode&amp;cf={{.Decode.Result.Code}}{{if not .Decode.Matching}}&amp;match=1{{end}}"
+                                        hx-target="#decode-panel"
+                                        hx-swap="outerHTML"
+                                        hx-push-url="true"
+                                        role="switch"
+                                        aria-checked="{{if .Decode.Matching}}true{{else}}false{{end}}"
+                                        class="inline-flex items-center gap-3 text-sm font-medium"
+                                    >
+                                        <span aria-hidden="true" class="relative h-5 w-9 rounded-full {{if .Decode.Matching}}bg-bosco dark:bg-salvia-bright{{else}}bg-filigrana dark:bg-filigrana-night{{end}}">
+                                            <span class="absolute top-0.5 h-4 w-4 rounded-full bg-pergamena {{if .Decode.Matching}}left-[1.125rem]{{else}}left-0.5{{end}}"></span>
+                                        </span>
+                                        {{t "messages.decode.match.toggle"}}
+                                    </a>
+                                </div>
+
+                                {{if .Decode.Matching}}
+                                    <form method="post" action="/decode/match" hx-post="/decode/match" hx-target="#decode-panel" hx-swap="outerHTML" class="grid max-w-lg gap-4" data-match-form>
+                                        <input type="hidden" name="_token" value="{{csrfToken}}">
+                                        <input type="hidden" name="cf" value="{{.Decode.Result.Code}}">
+
+                                        {{range $field := list "first_name" "last_name"}}
+                                            <div>
+                                                <label for="match-{{$field}}" class="block text-sm font-medium">{{t (print "messages.hero.fields." $field)}}</label>
+                                                <input id="match-{{$field}}" name="{{$field}}" type="text" value="{{$.Decode.Matching.Value $field}}" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+                                            </div>
+                                        {{end}}
+
+                                        <div>
+                                            <label for="match-birth_date" class="block text-sm font-medium">{{t "messages.hero.fields.birth_date"}}</label>
+                                            <input id="match-birth_date" name="birth_date" type="date" value="{{.Decode.Matching.BirthDate}}" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+                                            {{if index .Decode.Matching.Errors "birth_date"}}<p class="mt-1 text-sm text-timbro dark:text-red-300" role="alert">{{index .Decode.Matching.Errors "birth_date"}}</p>{{end}}
+                                        </div>
+
+                                        <fieldset>
+                                            <legend class="block text-sm font-medium">{{t "messages.hero.fields.gender"}}</legend>
+                                            <div class="mt-1 flex gap-6">
+                                                {{range $option := list (list "" "decode.match.gender_unspecified") (list "M" "hero.fields.gender_male") (list "F" "hero.fields.gender_female")}}
+                                                    <label class="flex items-center gap-2">
+                                                        <input type="radio" name="gender" value="{{index $option 0}}" {{if eq $.Decode.Matching.Gender (index $option 0)}}checked{{end}}>
+                                                        {{t (print "messages." (index $option 1))}}
+                                                    </label>
+                                                {{end}}
+                                            </div>
+                                        </fieldset>
+
+                                        {{template "components.birthplace_box" (dict "ID" "match-birth_place" "Name" "birth_place_code" "Label" (t "messages.hero.fields.birth_place") "Code" .Decode.Matching.BirthPlaceCode "Text" .Decode.Matching.BirthPlaceLabel "Error" (index .Decode.Matching.Errors "birth_place_code"))}}
+
+                                        <div>
+                                            <button type="submit" class="rounded-md bg-bosco px-4 py-2 font-medium text-pergamena hover:bg-salvia dark:bg-salvia-bright dark:text-bosco-night">{{t "messages.decode.match.submit"}}</button>
+                                        </div>
+                                    </form>
+
+                                    {{if .Decode.Matching.Badges}}
+                                        <dl class="max-w-lg divide-y divide-filigrana text-sm dark:divide-filigrana-night" data-match-result>
+                                            {{range $badge := .Decode.Matching.Badges}}
+                                                <div class="flex justify-between gap-4 py-2" data-match-field="{{$badge.Field}}">
+                                                    <dt class="text-salvia dark:text-salvia-bright">{{t (print "messages.hero.fields." $badge.Field)}}</dt>
+                                                    <dd data-match-status="{{$badge.Status}}" class="rounded-full px-2 py-0.5 text-xs font-medium {{index (dict "matched" "bg-bosco/15 text-bosco dark:text-salvia-bright" "mismatched" "bg-timbro/10 text-timbro dark:text-red-300" "skipped" "bg-filigrana text-inchiostro/70 dark:bg-filigrana-night dark:text-avorio/70") $badge.Status}}">{{t (print "messages.decode.match." $badge.Status)}}</dd>
+                                                </div>
+                                            {{end}}
+                                        </dl>
+                                    {{end}}
+                                {{end}}
+                            </div>
+                        {{end}}
+                    </div>
+                    {{end}}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <h2 class="text-xl font-semibold">{{t "messages.home.features_heading"}}</h2>
+
+        <ol class="mt-4 divide-y divide-filigrana border-y border-filigrana dark:divide-filigrana-night dark:border-filigrana-night">
+            {{range .Features}}
+                <li>
+                    <a
+                        href="{{.Path}}"
+                        class="group flex items-start gap-4 py-4 transition hover:bg-filigrana/40 dark:hover:bg-pergamena-panel"
+                    >
+                        <span class="mt-1 shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">{{.Quadro}}</span>
+
+                        <span class="flex-1">
+                            <span class="block font-medium group-hover:text-bosco dark:group-hover:text-salvia-bright">{{t .HeadingKey}}</span>
+                            <span class="mt-1 block font-serif text-sm text-inchiostro/80 dark:text-avorio/80">{{t .DescriptionKey}}</span>
+                        </span>
+
+                        <span aria-hidden="true" class="mt-1 shrink-0 text-salvia opacity-0 transition group-hover:opacity-100 dark:text-salvia-bright">&rarr;</span>
+                    </a>
+                </li>
+            {{end}}
+        </ol>
+    </div>
+</div>
+{{end}}

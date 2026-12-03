@@ -1,0 +1,19 @@
+package routes
+
+import (
+	"go.laravel.com/config"
+	"go.laravel.com/routing"
+
+	"app/handlers/home"
+	"app/handlers/people"
+	"app/locale"
+)
+
+// Web registers the routes of the `web` middleware group.
+func Web(route *routing.Router, cfg *config.Config) {
+	route.Get("/", home.Show)
+	route.Get("/locale/{locale}", locale.Switch)
+	route.Get("/birthplaces", home.Birthplaces)
+	route.Post("/calculate", home.Calculate)
+	route.Get("/people", people.Index)
+}

@@ -1,0 +1,2 @@
+{{/* The options of a birthplace search box, swapped into its list. */ -}}
+{{block "options" .}}{{range .Options}}<li role="option" aria-selected="false" data-code="{{.Code}}" data-label="{{.Label}}" class="cursor-pointer px-3 py-2 hover:bg-filigrana/60 aria-selected:bg-filigrana dark:hover:bg-bosco-night dark:aria-selected:bg-bosco-night">{{.Label}}</li>{{end}}{{if and (not .Options) .Query}}<li class="px-3 py-2 text-sm text-salvia dark:text-salvia-bright">{{t "messages.hero.fields.birth_place_no_matches"}}</li>{{end}}{{end}}
