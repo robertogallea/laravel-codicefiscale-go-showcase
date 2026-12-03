@@ -1,0 +1,5 @@
+/app
+/bin
+/public/css/app.css
+.env
+/storage/app/*.sqlite*
