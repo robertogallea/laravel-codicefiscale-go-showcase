@@ -9,6 +9,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/birthplace"
+	"app/forms"
 	"app/locale"
 )
 
@@ -147,8 +148,7 @@ func MatchPerson(r *web.Request) *web.Response {
 			if date, err := codicefiscale.ParseDate(birthDate); err == nil {
 				person = person.WithBirthDate(date)
 			} else {
-				matching.Errors["birth_date"] = locale.Escape(strings.ReplaceAll(
-					validationMessage(loc, "date"), ":attribute", fieldLabel(loc, "birth_date")))
+				matching.Errors["birth_date"] = locale.Escape(forms.DateMessage(loc))
 			}
 		}
 		if placeCode != "" {

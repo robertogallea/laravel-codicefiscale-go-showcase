@@ -17,4 +17,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 	route.Post("/calculate", home.Calculate)
 	route.Post("/decode/match", home.MatchPerson)
 	route.Get("/people", people.Index)
+	route.Get("/people/create", people.Create)
+	route.Post("/people", people.Store)
+	route.Get("/people/{id}", people.Show)
 }
