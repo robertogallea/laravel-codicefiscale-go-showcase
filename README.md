@@ -20,7 +20,7 @@ This app mirrors the Rust showcase: the same pages, the same markup, the same ro
 
 ## How it was scaffolded
 
-The `laravel new --go` installer was not run. The official skeleton is the repository `github.com/laravel/go`, which is what the CLI downloads, and this app was scaffolded by hand from it at commit `37f2331` ("Require go.laravel.com v0.1.1"), then stripped of everything the Rust showcase does not have: Vite, npm, TypeScript, React, the Inertia middleware and root view, session authentication and the `User` model, the users, cache and jobs migrations, the example event, listener and command. `bootstrap/app.go` lists `sqlite.Driver` in place of `postgres.Driver`.
+The `laravel new --go` installer was not run, for two reasons: the `laravel` CLI installed on the development machine is 0.3.0 and has no `--go` option, and `install.sh` is a cargo-dist installer that edits the shell profile and `PATH`. The official skeleton is the repository `github.com/laravel/go`, which is what the CLI downloads, and this app was scaffolded by hand from it at commit `37f2331` ("Require go.laravel.com v0.1.1"), then stripped of everything the Rust showcase does not have: Vite, npm, TypeScript, React, the Inertia middleware and root view, session authentication and the `User` model, the users, cache and jobs migrations, the example event, listener and command. `bootstrap/app.go` lists `sqlite.Driver` in place of `postgres.Driver`.
 
 The app is server-rendered `html/template` plus htmx, exactly like the Rust one.
 
@@ -101,7 +101,7 @@ With the cookie driver there is no `sessions` table and no database write per re
 
 ## Markup differences from the Rust showcase
 
-`testdata/rust/home.html` and `people.html` are the bytes the Rust showcase serves (image `bench/rust:7f59eb9`, built from the pinned archive at benchmark commit 7719fc4). The Go pages match them byte for byte after the CSRF token (a fresh 40-character value per session) and these differences, each of which is a named normalization in `tests/feature/rust_markup_test.go`:
+`testdata/rust/home.html` and `people.html` are the bytes the Rust showcase serves (image `bench/rust:7f59eb9`, built from the pinned archive at benchmark commit 7719fc4). The Go pages match them byte for byte after two volatile values (the CSRF token, a fresh 40-character value per session, and the card's edition year, `Ed. 2026` in the fixture, which is the current year) and these differences, each of which is a named normalization in `tests/feature/rust_markup_test.go`:
 
 | Difference | Where | Reason |
 | --- | --- | --- |

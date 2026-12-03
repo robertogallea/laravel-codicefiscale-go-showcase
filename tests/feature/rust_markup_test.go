@@ -21,6 +21,10 @@ var (
 	// The CSRF token changes with every session.
 	csrfToken = regexp.MustCompile(`[A-Za-z0-9]{40}`)
 
+	// The card's edition is the current year, so the fixture's 2026 is a
+	// volatile input like the token. Only the edition span is rewritten.
+	edition = regexp.MustCompile(`(>Ed\. )\d{4}(<)`)
+
 	// The footer's freshness line reads the birthplace dataset, which the Go
 	// showcase does not have until the calculate and decode library exists. The
 	// Rust template then renders nothing between its `if` and `endif` lines.
@@ -63,6 +67,11 @@ func expectedFromRust(t *testing.T, fixture string) string {
 	return text
 }
 
+// volatile replaces the values that change from one request or year to the next.
+func volatile(page string) string {
+	return edition.ReplaceAllString(csrfToken.ReplaceAllString(page, "TOKEN"), "${1}YEAR${2}")
+}
+
 func assertSameMarkup(t *testing.T, fixture, path string) {
 	t.Helper()
 
@@ -72,8 +81,8 @@ func assertSameMarkup(t *testing.T, fixture, path string) {
 		t.Fatalf("GET %s = %d, want 200", path, page.Status)
 	}
 
-	got := csrfToken.ReplaceAllString(page.Body, "TOKEN")
-	want := csrfToken.ReplaceAllString(expectedFromRust(t, fixture), "TOKEN")
+	got := volatile(page.Body)
+	want := volatile(expectedFromRust(t, fixture))
 	if got != want {
 		t.Fatalf("GET %s differs from the Rust showcase's markup at %s", path, firstDifference(got, want))
 	}
