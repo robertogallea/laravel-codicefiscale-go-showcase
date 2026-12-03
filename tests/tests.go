@@ -17,6 +17,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"os"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -47,17 +48,29 @@ type Server struct {
 func Production(t testing.TB) *Server {
 	t.Helper()
 
+	// The small dataset the Rust showcase's own tests use (testdata/places.json):
+	// the Go app and the Rust image the fixtures were captured from read the
+	// same birthplaces.
+	dataset, err := filepath.Abs("../../testdata/places.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(dataset); err != nil {
+		t.Fatal(err)
+	}
+
 	env := map[string]string{
-		"APP_ENV":          "production",
-		"APP_DEBUG":        "false",
-		"APP_KEY":          Key,
-		"APP_URL":          "http://localhost",
-		"APP_NAME":         "",
-		"DATABASE_URL":     "sqlite://" + filepath.Join(t.TempDir(), "database.sqlite") + "?mode=rwc",
-		"CACHE_STORE":      "memory",
-		"QUEUE_CONNECTION": "sync",
-		"LOG_CHANNEL":      "stderr",
-		"LOG_LEVEL":        "error",
+		"CODICEFISCALE_DATASET_PATH": dataset,
+		"APP_ENV":                    "production",
+		"APP_DEBUG":                  "false",
+		"APP_KEY":                    Key,
+		"APP_URL":                    "http://localhost",
+		"APP_NAME":                   "",
+		"DATABASE_URL":               "sqlite://" + filepath.Join(t.TempDir(), "database.sqlite") + "?mode=rwc",
+		"CACHE_STORE":                "memory",
+		"QUEUE_CONNECTION":           "sync",
+		"LOG_CHANNEL":                "stderr",
+		"LOG_LEVEL":                  "error",
 	}
 	for name, value := range env {
 		if value == "" {
@@ -174,4 +187,56 @@ func CookieHeader(cookies map[string]string) string {
 	}
 
 	return strings.Join(pairs, "; ")
+}
+
+// Session is a visitor: the cookies of a first `GET /` and its CSRF token, as
+// the benchmark's calculate replay and a browser hold them. The cookies follow
+// the server's refreshes.
+type Session struct {
+	server  *Server
+	cookies map[string]string
+	// Token is the `csrf-token` meta tag of the first page.
+	Token string
+}
+
+// Session starts a visitor with `GET /`.
+func (s *Server) Session(t testing.TB) *Session {
+	t.Helper()
+
+	home := s.Get(t, "/")
+
+	return &Session{server: s, cookies: home.Cookies, Token: CSRFToken(t, home.Body)}
+}
+
+func (v *Session) send(t testing.TB, method, path string, htmx bool, form url.Values) Response {
+	t.Helper()
+
+	headers := map[string]string{"Cookie": CookieHeader(v.cookies)}
+	if htmx {
+		headers["HX-Request"] = "true"
+	}
+	if form != nil {
+		headers["X-CSRF-TOKEN"] = v.Token
+		headers["Content-Type"] = "application/x-www-form-urlencoded"
+	}
+	response := v.server.Do(t, method, path, headers, form)
+	for name, value := range response.Cookies {
+		v.cookies[name] = value
+	}
+
+	return response
+}
+
+// Get sends a GET request; htmx adds `HX-Request: true`.
+func (v *Session) Get(t testing.TB, path string, htmx bool) Response {
+	t.Helper()
+
+	return v.send(t, http.MethodGet, path, htmx, nil)
+}
+
+// Post sends a form with the session's token in `X-CSRF-TOKEN`.
+func (v *Session) Post(t testing.TB, path string, htmx bool, form url.Values) Response {
+	t.Helper()
+
+	return v.send(t, http.MethodPost, path, htmx, form)
 }

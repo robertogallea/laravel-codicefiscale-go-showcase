@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="o44MGRAfWcMBFxn7DEuEuVeWgTFaL84QFISdL6d2">
+
+    <title>Codice Fiscale Studio · Rust · Birthplace history</title>
+
+    <script src="/js/theme.js"></script>
+    <link rel="stylesheet" href="/css/app.css">
+    <script src="/js/htmx.min.js" defer></script>
+    <script src="/js/alpine.min.js" defer></script>
+</head>
+<body class="min-h-screen bg-sfondo font-sans text-inchiostro dark:bg-bosco-night dark:text-avorio" hx-headers='{"X-CSRF-TOKEN": "o44MGRAfWcMBFxn7DEuEuVeWgTFaL84QFISdL6d2"}'>
+    <header class="border-b border-filigrana dark:border-filigrana-night">
+        <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-4">
+            <a
+                href="/"
+                class="flex items-center gap-3 text-lg font-semibold text-inchiostro dark:text-avorio"
+                aria-label="Back to the card"
+            >
+                
+<svg class="h-7 w-10 shrink-0" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="0.5" y="0.5" width="39" height="27" rx="4" class="fill-pergamena stroke-bosco dark:fill-pergamena-panel dark:stroke-salvia-bright" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="39" height="7.5" rx="4" class="fill-bosco dark:fill-salvia-bright" />
+    <rect x="4" y="13.5" width="20" height="2.4" rx="1.2" class="fill-salvia dark:fill-avorio" />
+    <rect x="4" y="18.5" width="14" height="2.4" rx="1.2" class="fill-filigrana dark:fill-filigrana-night" />
+</svg>
+                Codice Fiscale Studio · Rust
+            </a>
+
+            <div class="flex items-center gap-4 text-sm">
+                <a
+                    href="https://laravel-codicefiscale-showcase.onrender.com/explore/birthplace-history?date="
+                    class="font-mono text-xs uppercase tracking-[0.15em] text-salvia hover:text-bosco dark:text-salvia-bright dark:hover:text-avorio"
+                    rel="noopener"
+                    data-twin
+                >PHP showcase &nearr;</a>
+
+                <nav class="flex items-center gap-2" aria-label="Language">
+                    
+                        
+                            <a href="/locale/en" aria-current="true" class="font-semibold">EN</a>
+                        
+                        <span class="text-filigrana dark:text-filigrana-night">/</span>
+                    
+                        
+                            <a href="/locale/it" class="text-salvia dark:text-salvia-bright">IT</a>
+                        
+                        
+                    
+                </nav>
+
+                <div class="relative" x-data="themeMenu()" @click.outside="open = false" @keydown.escape="open = false">
+                    <button
+                        type="button"
+                        class="rounded-md border border-filigrana px-2 py-1 text-salvia hover:text-bosco dark:border-filigrana-night dark:text-salvia-bright dark:hover:text-avorio"
+                        aria-haspopup="menu"
+                        :aria-expanded="open"
+                        @click="open = !open"
+                    >Theme</button>
+                    <div
+                        x-show="open"
+                        x-cloak
+                        role="menu"
+                        class="absolute right-0 z-10 mt-2 w-36 rounded-md border border-filigrana bg-pergamena py-1 shadow-lg dark:border-filigrana-night dark:bg-pergamena-panel"
+                    >
+                        
+                            <button
+                                type="button"
+                                role="menuitemradio"
+                                class="block w-full px-3 py-1.5 text-left hover:bg-filigrana/60 dark:hover:bg-bosco-night"
+                                :class="theme === 'light' ? 'font-semibold' : ''"
+                                :aria-checked="theme === 'light'"
+                                @click="choose('light')"
+                            >Light</button>
+                        
+                            <button
+                                type="button"
+                                role="menuitemradio"
+                                class="block w-full px-3 py-1.5 text-left hover:bg-filigrana/60 dark:hover:bg-bosco-night"
+                                :class="theme === 'dark' ? 'font-semibold' : ''"
+                                :aria-checked="theme === 'dark'"
+                                @click="choose('dark')"
+                            >Dark</button>
+                        
+                            <button
+                                type="button"
+                                role="menuitemradio"
+                                class="block w-full px-3 py-1.5 text-left hover:bg-filigrana/60 dark:hover:bg-bosco-night"
+                                :class="theme === 'system' ? 'font-semibold' : ''"
+                                :aria-checked="theme === 'system'"
+                                @click="choose('system')"
+                            >System</button>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-6 py-10">
+        
+<div>
+    <div class="flex items-baseline gap-2 font-mono text-xs uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">
+        <span>Quadro BH</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>7 of 9</span>
+    </div>
+
+    <div class="mt-4">
+        <h1 class="text-3xl font-semibold sm:text-4xl">Birthplace history</h1>
+        <p class="mt-2 max-w-2xl font-serif text-inchiostro/80 dark:text-avorio/80">A comune that renamed itself or changed province keeps its cadastral code across the change — the birthplace domain models this as multiple time-bounded records sharing one code, resolved by date. The worked example, Piperno, had both: renamed Priverno on 9 September 1928, then reprovinced from Roma to Latina on 26 October 1934.</p>
+
+        
+<div class="mt-6 max-w-2xl space-y-8">
+    <form method="get" action="/explore/birthplace-history" class="flex flex-wrap items-end gap-4">
+        <div>
+            <label for="history-date" class="block text-sm font-medium">Birth date</label>
+            <input
+                id="history-date"
+                name="date"
+                type="date"
+                value=""
+                hx-get="/explore/birthplace-history"
+                hx-trigger="input changed"
+                hx-target="#history-results"
+                hx-swap="innerHTML"
+                hx-push-url="true"
+                class="mt-1 rounded-md border border-filigrana bg-pergamena px-3 py-2 font-mono dark:border-filigrana-night dark:bg-pergamena-panel"
+            >
+        </div>
+    </form>
+
+    <div id="history-results" class="space-y-8">
+        
+        
+<section data-code="G698" data-status="no_date" class="space-y-3">
+    <h2 class="text-sm font-semibold">Historical resolution — G698 (Piperno → Priverno)</h2>
+    
+        <p class="text-sm text-salvia dark:text-salvia-bright">Enter a date to see the result.</p>
+    
+</section>
+        
+<section data-code="X999" data-status="no_date" class="space-y-3">
+    <h2 class="text-sm font-semibold">Never existed vs. existed, wrong date — X999</h2>
+    
+        <p class="text-sm text-salvia dark:text-salvia-bright">Enter a date to see the result.</p>
+    
+</section>
+        
+    </div>
+
+    <aside class="rounded-md border border-filigrana px-4 py-3 text-sm dark:border-filigrana-night">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">Rust note</p>
+        <p class="mt-2">The Real repository is a versioned dataset file held in memory. When codice-fiscale:update-places writes a new file, the repository is swapped in without a restart, so a code that gains a new era shows it here on the next request.</p>
+    </aside>
+</div>
+
+    </div>
+
+    <nav aria-label="Feature navigation" class="mt-16 flex items-stretch justify-between gap-4 border-t border-filigrana pt-6 dark:border-filigrana-night">
+        <a href="/explore/birth-date-resolver" class="group flex-1">
+            <span class="block font-mono text-[10px] uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">&larr; Previous</span>
+            <span class="mt-1 block font-medium text-inchiostro group-hover:text-bosco dark:text-avorio dark:group-hover:text-salvia-bright">Birth-year resolution playground</span>
+        </a>
+
+        <a
+            href="/" data-rail="back"
+            class="hidden flex-none items-center px-4 font-mono text-xs uppercase tracking-[0.2em] text-salvia hover:text-bosco sm:flex dark:text-salvia-bright dark:hover:text-avorio"
+        >Back to the card</a>
+
+        <a href="/explore/validation-rule" class="group flex-1 text-right">
+            <span class="block font-mono text-[10px] uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">Next &rarr;</span>
+            <span class="mt-1 block font-medium text-inchiostro group-hover:text-bosco dark:text-avorio dark:group-hover:text-salvia-bright">The plain validation rule</span>
+        </a>
+    </nav>
+</div>
+
+    </main>
+
+    <footer class="mx-auto max-w-5xl px-6 pb-10">
+        
+            <p class="text-sm text-salvia dark:text-salvia-bright">Birthplace data as of 15 Jan 2026</p>
+        
+    </footer>
+</body>
+</html>
