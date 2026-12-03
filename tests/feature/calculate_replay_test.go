@@ -2,6 +2,7 @@ package feature_test
 
 import (
 	"net/url"
+	"strings"
 	"testing"
 
 	"app/tests"
@@ -46,6 +47,9 @@ func TestCalculateReplayWithTheBenchmarksShapeIsNotRejectedByCSRF(t *testing.T) 
 	if response.Status != 200 {
 		t.Fatalf("POST /calculate = %d, want 200: %s", response.Status, response.Body)
 	}
+	if !strings.Contains(response.Body, "writeText('RSSMRA85D12F205O')") {
+		t.Fatalf("the replay's answer holds no code: %s", response.Body)
+	}
 }
 
 func TestTheSameCookieAndTokenSurviveFiftyConsecutiveReplays(t *testing.T) {
@@ -53,8 +57,9 @@ func TestTheSameCookieAndTokenSurviveFiftyConsecutiveReplays(t *testing.T) {
 	send := replay(t, server, "")
 
 	for i := 1; i <= 50; i++ {
-		if got := send().Status; got != 200 {
-			t.Fatalf("replay %d = %d, want 200", i, got)
+		response := send()
+		if response.Status != 200 || !strings.Contains(response.Body, "writeText('RSSMRA85D12F205O')") {
+			t.Fatalf("replay %d = %d without the code, want 200 with RSSMRA85D12F205O", i, response.Status)
 		}
 	}
 }

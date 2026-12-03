@@ -29,7 +29,7 @@ func page(r *web.Request, mode string, calculate CalculateState, decode DecodeSt
 // HTMX restores the page from history.
 func Show(r *web.Request) *web.Response {
 	query := r.URL.Query()
-	state := decode(r, laravelcf.From(r).Repository(), query.Get("cf"))
+	state := Decode(r, laravelcf.From(r).Repository(), query.Get("cf"))
 	if query.Get("match") == "1" && state.Result != nil {
 		state.Matching = &Matching{}
 	}

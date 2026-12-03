@@ -13,11 +13,11 @@ import (
 	"app/locale"
 )
 
-// decode is what the Decode tab shows for input: either the translated errors
+// Decode is what the Decode tab shows for input: either the translated errors
 // of an invalid code or the fields of a valid one. A blank input is nothing to
 // show. It validates against repository and, for a valid code, parses it with
 // the reference date resolved as of today.
-func decode(r *web.Request, repository codicefiscale.BirthPlaceRepository, input string) DecodeState {
+func Decode(r *web.Request, repository codicefiscale.BirthPlaceRepository, input string) DecodeState {
 	loc := locale.Of(r)
 	input = strings.TrimSpace(input)
 	state := DecodeState{Input: locale.Escape(input)}
@@ -116,7 +116,7 @@ func MatchPerson(r *web.Request) *web.Response {
 	}
 	repository := laravelcf.From(r).Repository()
 
-	state := decode(r, repository, submitted.Code)
+	state := Decode(r, repository, submitted.Code)
 	failed := false
 	if state.Result != nil {
 		firstName, lastName := strings.TrimSpace(submitted.FirstName), strings.TrimSpace(submitted.LastName)
