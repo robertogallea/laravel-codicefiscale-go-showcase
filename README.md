@@ -2,6 +2,8 @@
 
 A Laravel for Go showcase of codice fiscale calculation and decoding. It is the Go twin of the Rust showcase (`laravel-codicefiscale-rs-showcase`, on laravel-rust 0.1.4) and of the PHP one, and it exists so that the three frameworks can be benchmarked on the same app.
 
+Live: <https://laravel-codicefiscale-go-showcase.onrender.com> (Render free tier, so the first request after a pause takes a while). The twins are live too: [PHP](https://laravel-codicefiscale-showcase.onrender.com) [Rust](https://laravel-codicefiscale-rs-showcase.onrender.com). The header of each page links to the same page on the PHP showcase.
+
 This app mirrors the Rust showcase: the same pages, the same markup, the same routes, the same SQLite People directory with the same three seeded people, the same session and CSRF behaviour. It calculates and decodes codici fiscali with the Go library [`laravel-codicefiscale-go`](https://github.com/robertogallea/laravel-codicefiscale-go): the core `codicefiscale` v0.1.0 and the Laravel for Go adapter, which loads the birthplace dataset into memory.
 
 ## Stack
@@ -73,6 +75,8 @@ docker run --rm -p 10000:10000 -e APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 The image honours `PORT` (the entrypoint maps it to the framework's `SERVER_PORT`, as the Rust entrypoint does), `SERVER_HOST=0.0.0.0` and `Host: localhost` (`APP_URL` defaults to `http://localhost`, which `TrustHosts` trusts). Without `APP_KEY` the entrypoint makes a throwaway key for the run.
 
 `scripts/smoke-image.sh [image] [port]` starts the image with the environment the benchmark harness passes to its variants and checks `/up`, `/` and `/people`. With `BENCH_DIR` set to a checkout of the benchmark it also replays the harness's own `prepare_rust_calculate` request 50 times.
+
+`scripts/smoke-live.sh [base-url]` checks a running site, one request at a time: `/up`, `/`, `/people`, the decode page, and the calculate flow (cookie, CSRF token, `HX-Request`). It defaults to the Render service. `scripts/test-smoke-live.sh` tests it against a local stand-in.
 
 For development without Docker, run `scripts/build-css.sh`, then set `APP_ENV=local`, `APP_KEY` (from `go run . key:generate --show`) and `DATABASE_URL=sqlite:storage/app/database.sqlite`, and run `go run . migrate`, `go run . db:seed people` and `go run .`. `APP_ENV=local` skips `TrustHosts` and the production confirmation prompts.
 
