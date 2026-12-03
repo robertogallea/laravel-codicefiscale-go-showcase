@@ -1,0 +1,9 @@
+.git
+.github
+.env
+/app
+/bin
+/storage/app/*.sqlite*
+/public/css/app.css
+testdata
+tests

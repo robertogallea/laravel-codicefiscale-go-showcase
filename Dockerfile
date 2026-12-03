@@ -1,0 +1,64 @@
+# syntax=docker/dockerfile:1
+
+# 1. Builder: the stylesheet and the release binary. The Go toolchain must be at
+#    least the framework's (Go 1.27).
+FROM golang:1.27.1-bookworm AS builder
+
+WORKDIR /src
+
+COPY go.mod go.sum ./
+RUN go mod download
+
+COPY . .
+
+# The Tailwind CLI is a pinned, checksum-verified download (no Node), the same
+# script and version as the Rust showcase. It reads the class names from
+# resources/views, which hold the same markup.
+RUN scripts/build-css.sh \
+    && test -s public/css/app.css
+
+# CGO is off: the SQLite driver is written in Go, and the binary has no
+# dependency on the C library. Views, migrations and seeders are inside it.
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/codice-fiscale-studio .
+
+
+# 2. Runtime: the binary and public/. Debian slim like the Rust showcase's image.
+FROM debian:bookworm-slim AS runtime
+
+RUN useradd --system --create-home --home-dir /app --shell /usr/sbin/nologin app
+
+WORKDIR /app
+
+COPY --from=builder /out/codice-fiscale-studio /usr/local/bin/codice-fiscale-studio
+COPY --from=builder --chown=app:app /src/public ./public
+COPY docker/entrypoint.sh /usr/local/bin/entrypoint
+RUN chmod +x /usr/local/bin/entrypoint \
+    && mkdir -p storage/app storage/framework storage/logs \
+    && chown -R app:app storage
+
+# APP_KEY is not baked in: the host provides it (the entrypoint makes a
+# throwaway one when it does not). The People directory's SQLite file lives in
+# storage/app, owned by the runtime user. The container's disk is ephemeral, so
+# the entrypoint migrates and seeds on every start.
+#
+# The session driver is the cookie driver: the Rust showcase keeps its session
+# in an encrypted cookie (laravel-rust's default), and so does Laravel Go by
+# default. The database driver would write SQLite on every request. The cache
+# and queue are in memory and synchronous so that nothing needs a table.
+ENV APP_ENV=production \
+    APP_DEBUG=false \
+    APP_BASE_PATH=/app \
+    SERVER_HOST=0.0.0.0 \
+    PORT=10000 \
+    DATABASE_URL=sqlite:storage/app/database.sqlite \
+    SESSION_DRIVER=cookie \
+    SESSION_COOKIE=laravel_session \
+    CACHE_STORE=memory \
+    QUEUE_CONNECTION=sync \
+    LOG_CHANNEL=stderr
+
+USER app
+
+EXPOSE 10000
+
+ENTRYPOINT ["entrypoint"]
