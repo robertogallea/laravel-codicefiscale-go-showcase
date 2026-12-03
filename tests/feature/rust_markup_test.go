@@ -24,11 +24,6 @@ var (
 	// The card's edition is the current year, so the fixture's 2026 is a
 	// volatile input like the token. Only the edition span is rewritten.
 	edition = regexp.MustCompile(`(>Ed\. )\d{4}(<)`)
-
-	// The footer's freshness line reads the birthplace dataset, which the Go
-	// showcase does not have until the calculate and decode library exists. The
-	// Rust template then renders nothing between its `if` and `endif` lines.
-	footerFreshness = regexp.MustCompile(`\n {12}<p class="text-sm text-salvia dark:text-salvia-bright">Birthplace data as of [^<]*</p>\n {8}`)
 )
 
 type difference struct {
@@ -44,11 +39,6 @@ var differences = []difference{
 		apply: func(s string) string {
 			return strings.ReplaceAll(s, "Codice Fiscale Studio · Rust", "Codice Fiscale Studio · Go")
 		},
-	},
-	{
-		name:   "footer freshness line",
-		reason: "no birthplace dataset yet, so there is no date to show (ticket 03)",
-		apply:  func(s string) string { return footerFreshness.ReplaceAllString(s, "") },
 	},
 }
 

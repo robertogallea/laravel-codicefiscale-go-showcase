@@ -1,17 +1,24 @@
 package home
 
-import "app/features"
+import (
+	"html/template"
+
+	"app/features"
+)
+
+// Text that comes from a visitor or from data is template.HTML, escaped by
+// locale.Escape the way the Rust showcase escapes it.
 
 // CalculateState is what the Calculate form shows: the values in its fields,
 // the error of each field that failed and the code generated from them.
 type CalculateState struct {
-	FirstName       string
-	LastName        string
-	BirthDate       string
+	FirstName       template.HTML
+	LastName        template.HTML
+	BirthDate       template.HTML
 	Gender          string
-	BirthPlaceCode  string
-	BirthPlaceLabel string // what the search box displays for the chosen place
-	Errors          map[string]string
+	BirthPlaceCode  template.HTML
+	BirthPlaceLabel template.HTML // what the search box displays for the chosen place
+	Errors          map[string]template.HTML
 	Code            string // empty when no code was generated
 }
 
@@ -21,7 +28,7 @@ func NewCalculateState() CalculateState {
 }
 
 // Value is the value in the first_name or last_name field.
-func (s CalculateState) Value(field string) string {
+func (s CalculateState) Value(field string) template.HTML {
 	if field == "first_name" {
 		return s.FirstName
 	}
@@ -32,9 +39,9 @@ func (s CalculateState) Value(field string) string {
 // DecodeResult is a decoded code.
 type DecodeResult struct {
 	Code       string
-	Gender     string // M or F
+	Gender     string // male or female
 	BirthDate  string
-	BirthPlace string // empty when the code has no attributable birthplace
+	BirthPlace template.HTML // empty when the code has no attributable birthplace
 	Omocodia   bool
 }
 
@@ -46,18 +53,18 @@ type Badge struct {
 
 // Matching is the person-matching form beside a decoded code.
 type Matching struct {
-	FirstName       string
-	LastName        string
-	BirthDate       string
-	Gender          string
-	BirthPlaceCode  string
-	BirthPlaceLabel string
-	Errors          map[string]string
-	Badges          []Badge
+	FirstName       template.HTML
+	LastName        template.HTML
+	BirthDate       template.HTML
+	Gender          string // M, F or empty for unspecified
+	BirthPlaceCode  template.HTML
+	BirthPlaceLabel template.HTML
+	Errors          map[string]template.HTML
+	Badges          []Badge // nil until a check succeeded
 }
 
 // Value is the value in the first_name or last_name field.
-func (m *Matching) Value(field string) string {
+func (m *Matching) Value(field string) template.HTML {
 	if field == "first_name" {
 		return m.FirstName
 	}
@@ -67,8 +74,8 @@ func (m *Matching) Value(field string) string {
 
 // DecodeState is what the Decode tab shows.
 type DecodeState struct {
-	Input    string
-	Error    string
+	Input    template.HTML
+	Error    template.HTML
 	Result   *DecodeResult
 	Matching *Matching
 }

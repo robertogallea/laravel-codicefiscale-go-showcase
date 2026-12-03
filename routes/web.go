@@ -15,5 +15,6 @@ func Web(route *routing.Router, cfg *config.Config) {
 	route.Get("/locale/{locale}", locale.Switch)
 	route.Get("/birthplaces", home.Birthplaces)
 	route.Post("/calculate", home.Calculate)
+	route.Post("/decode/match", home.MatchPerson)
 	route.Get("/people", people.Index)
 }

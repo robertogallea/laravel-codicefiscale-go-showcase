@@ -3,10 +3,16 @@
 package home
 
 import (
+	"html/template"
+	"strings"
+
+	laravelcf "github.com/robertogallea/laravel-codicefiscale-go"
 	"go.laravel.com/date"
 	"go.laravel.com/web"
 
+	"app/birthplace"
 	"app/features"
+	"app/locale"
 )
 
 func page(r *web.Request, mode string, calculate CalculateState, decode DecodeState) *web.Response {
@@ -21,19 +27,21 @@ func page(r *web.Request, mode string, calculate CalculateState, decode DecodeSt
 
 // Show is `GET /`. An HTMX request for Decode gets only its panel, except when
 // HTMX restores the page from history.
-//
-// PLACEHOLDER (ticket 03): the Decode tab echoes the code it was given and
-// decodes nothing, because the codice fiscale library is not written yet.
 func Show(r *web.Request) *web.Response {
 	query := r.URL.Query()
-	decode := DecodeState{Input: query.Get("cf")}
+	state := decode(r, laravelcf.From(r).Repository(), query.Get("cf"))
+	if query.Get("match") == "1" && state.Result != nil {
+		state.Matching = &Matching{}
+	}
 
 	mode := "calculate"
-	if query.Get("mode") == "decode" || decode.Input != "" {
+	if state.Input != "" {
+		mode = "decode"
+	} else if query.Get("mode") == "decode" {
 		mode = "decode"
 	}
 
-	response := page(r, mode, NewCalculateState(), decode)
+	response := page(r, mode, NewCalculateState(), state)
 
 	htmx := r.Header.Get("HX-Request") != "" && r.Header.Get("HX-History-Restore-Request") == ""
 	// One URL, two bodies: caches must key on the HTMX header.
@@ -44,47 +52,23 @@ func Show(r *web.Request) *web.Response {
 	return response.WithHeader("Vary", "hx-request")
 }
 
-// Calculate is `POST /calculate`: the Calculate form, answered with its panel
-// for HTMX and with the whole page otherwise.
-//
-// PLACEHOLDER (ticket 03): it validates nothing and generates no code. It
-// answers 200 with the panel holding the submitted values, so that the request
-// goes through the real `web` middleware group (session, CSRF) exactly as the
-// benchmark replays it. It never returns a code: a plausible wrong answer is
-// worse than none.
-func Calculate(r *web.Request) *web.Response {
-	calculate := NewCalculateState()
-	if err := r.ParseInput(); err == nil {
-		calculate.FirstName = r.Form.Get("first_name")
-		calculate.LastName = r.Form.Get("last_name")
-		calculate.BirthDate = r.Form.Get("birth_date")
-		calculate.BirthPlaceCode = r.Form.Get("birth_place_code")
-		if gender := r.Form.Get("gender"); gender == "M" || gender == "F" {
-			calculate.Gender = gender
-		}
-	}
-
-	response := page(r, "calculate", calculate, DecodeState{})
-	if r.Header.Get("HX-Request") != "" {
-		return response.Fragment("calculate_panel")
-	}
-
-	return response
-}
-
 // BirthplaceOption is one option of a birthplace search box.
 type BirthplaceOption struct {
-	Code  string
-	Label string
+	Code  template.HTML
+	Label template.HTML
 }
 
 // Birthplaces is `GET /birthplaces`: the options of a birthplace search box.
-//
-// PLACEHOLDER (ticket 03): the search needs the birthplace dataset, so no
-// option is offered.
 func Birthplaces(r *web.Request) *web.Response {
+	query := strings.TrimSpace(r.URL.Query().Get("q"))
+
+	var options []BirthplaceOption
+	for _, option := range birthplace.Search(laravelcf.From(r).Repository(), query) {
+		options = append(options, BirthplaceOption{Code: locale.Escape(option.Code), Label: locale.Escape(option.Label)})
+	}
+
 	return web.View("birthplaces", struct {
 		Options []BirthplaceOption
-		Query   string
-	}{Query: r.URL.Query().Get("q")}).Fragment("options")
+		Query   template.HTML
+	}{options, locale.Escape(query)}).Fragment("options")
 }
