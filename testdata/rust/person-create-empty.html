@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="o44MGRAfWcMBFxn7DEuEuVeWgTFaL84QFISdL6d2">
+
+    <title>Codice Fiscale Studio · Rust · People directory</title>
+
+    <script src="/js/theme.js"></script>
+    <link rel="stylesheet" href="/css/app.css">
+    <script src="/js/htmx.min.js" defer></script>
+    <script src="/js/alpine.min.js" defer></script>
+</head>
+<body class="min-h-screen bg-sfondo font-sans text-inchiostro dark:bg-bosco-night dark:text-avorio" hx-headers='{"X-CSRF-TOKEN": "o44MGRAfWcMBFxn7DEuEuVeWgTFaL84QFISdL6d2"}'>
+    <header class="border-b border-filigrana dark:border-filigrana-night">
+        <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-4">
+            <a
+                href="/"
+                class="flex items-center gap-3 text-lg font-semibold text-inchiostro dark:text-avorio"
+                aria-label="Back to the card"
+            >
+                
+<svg class="h-7 w-10 shrink-0" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="0.5" y="0.5" width="39" height="27" rx="4" class="fill-pergamena stroke-bosco dark:fill-pergamena-panel dark:stroke-salvia-bright" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="39" height="7.5" rx="4" class="fill-bosco dark:fill-salvia-bright" />
+    <rect x="4" y="13.5" width="20" height="2.4" rx="1.2" class="fill-salvia dark:fill-avorio" />
+    <rect x="4" y="18.5" width="14" height="2.4" rx="1.2" class="fill-filigrana dark:fill-filigrana-night" />
+</svg>
+                Codice Fiscale Studio · Rust
+            </a>
+
+            <div class="flex items-center gap-4 text-sm">
+                <a
+                    href="https://laravel-codicefiscale-showcase.onrender.com/people"
+                    class="font-mono text-xs uppercase tracking-[0.15em] text-salvia hover:text-bosco dark:text-salvia-bright dark:hover:text-avorio"
+                    rel="noopener"
+                    data-twin
+                >PHP showcase &nearr;</a>
+
+                <nav class="flex items-center gap-2" aria-label="Language">
+                    
+                        
+                            <a href="/locale/en" aria-current="true" class="font-semibold">EN</a>
+                        
+                        <span class="text-filigrana dark:text-filigrana-night">/</span>
+                    
+                        
+                            <a href="/locale/it" class="text-salvia dark:text-salvia-bright">IT</a>
+                        
+                        
+                    
+                </nav>
+
+                <div class="relative" x-data="themeMenu()" @click.outside="open = false" @keydown.escape="open = false">
+                    <button
+                        type="button"
+                        class="rounded-md border border-filigrana px-2 py-1 text-salvia hover:text-bosco dark:border-filigrana-night dark:text-salvia-bright dark:hover:text-avorio"
+                        aria-haspopup="menu"
+                        :aria-expanded="open"
+                        @click="open = !open"
+                    >Theme</button>
+                    <div
+                        x-show="open"
+                        x-cloak
+                        role="menu"
+                        class="absolute right-0 z-10 mt-2 w-36 rounded-md border border-filigrana bg-pergamena py-1 shadow-lg dark:border-filigrana-night dark:bg-pergamena-panel"
+                    >
+                        
+                            <button
+                                type="button"
+                                role="menuitemradio"
+                                class="block w-full px-3 py-1.5 text-left hover:bg-filigrana/60 dark:hover:bg-bosco-night"
+                                :class="theme === 'light' ? 'font-semibold' : ''"
+                                :aria-checked="theme === 'light'"
+                                @click="choose('light')"
+                            >Light</button>
+                        
+                            <button
+                                type="button"
+                                role="menuitemradio"
+                                class="block w-full px-3 py-1.5 text-left hover:bg-filigrana/60 dark:hover:bg-bosco-night"
+                                :class="theme === 'dark' ? 'font-semibold' : ''"
+                                :aria-checked="theme === 'dark'"
+                                @click="choose('dark')"
+                            >Dark</button>
+                        
+                            <button
+                                type="button"
+                                role="menuitemradio"
+                                class="block w-full px-3 py-1.5 text-left hover:bg-filigrana/60 dark:hover:bg-bosco-night"
+                                :class="theme === 'system' ? 'font-semibold' : ''"
+                                :aria-checked="theme === 'system'"
+                                @click="choose('system')"
+                            >System</button>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-6 py-10">
+        
+<div>
+    <div class="flex items-baseline gap-2 font-mono text-xs uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">
+        <span>Quadro PD</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>9 of 9</span>
+    </div>
+
+    <div class="mt-4">
+        <h1 class="text-3xl font-semibold sm:text-4xl">Add a person</h1>
+        <p class="mt-2 max-w-2xl font-serif text-inchiostro/80 dark:text-avorio/80">Validated by CodiceFiscaleRule::make()-&gt;matching() - the fluent, cross-field-aware form of the codice_fiscale rule. Unlike the plain rule on the validation-rule Explore page, this checks the submitted code against every personal field below, and fails on the specific field that doesn&#039;t match rather than a generic error.</p>
+
+        
+
+<script src="/js/birthplace-box.js"></script>
+<form method="post" action="/people" class="mt-6 grid max-w-lg gap-4">
+    <input type="hidden" name="_token" value="o44MGRAfWcMBFxn7DEuEuVeWgTFaL84QFISdL6d2">
+
+    
+        <div>
+            <label for="person-first_name" class="block text-sm font-medium">First name</label>
+            <input id="person-first_name" name="first_name" type="text" value="" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+            <p class="mt-1 text-sm text-timbro dark:text-red-300" role="alert">The first name field is required.</p>
+        </div>
+    
+        <div>
+            <label for="person-last_name" class="block text-sm font-medium">Last name</label>
+            <input id="person-last_name" name="last_name" type="text" value="" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+            <p class="mt-1 text-sm text-timbro dark:text-red-300" role="alert">The last name field is required.</p>
+        </div>
+    
+
+    <div>
+        <label for="person-birth_date" class="block text-sm font-medium">Birth date</label>
+        <input id="person-birth_date" name="birth_date" type="date" value="" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+        <p class="mt-1 text-sm text-timbro dark:text-red-300" role="alert">The birth date field is required.</p>
+    </div>
+
+    <fieldset>
+        <legend class="block text-sm font-medium">Gender</legend>
+        <div class="mt-1 flex gap-6">
+            
+                <label class="flex items-center gap-2">
+                    <input type="radio" name="gender" value="M" checked>
+                    Male
+                </label>
+            
+                <label class="flex items-center gap-2">
+                    <input type="radio" name="gender" value="F">
+                    Female
+                </label>
+            
+        </div>
+        
+    </fieldset>
+
+    
+<div class="relative" x-data="birthplaceBox()" @click.outside="open = false" @keydown.escape="open = false">
+    <label for="person-birth_place" class="block text-sm font-medium">Birth place</label>
+    <input type="hidden" name="birth_place_code" value="" x-ref="code">
+    <input
+        id="person-birth_place"
+        name="q"
+        type="text"
+        value=""
+        placeholder="Search a comune or country…"
+        autocomplete="off"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-controls="person-birth_place-options"
+        :aria-expanded="open"
+        class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night"
+        x-ref="input"
+        hx-get="/birthplaces"
+        hx-trigger="input changed delay:250ms, focus"
+        hx-target="#person-birth_place-options"
+        hx-swap="innerHTML"
+        hx-replace-url="false"
+        @input="typed()"
+        @keydown.arrow-down.prevent="move(1)"
+        @keydown.arrow-up.prevent="move(-1)"
+        @keydown.enter="pick($event)"
+    >
+    <ul
+        id="person-birth_place-options"
+        role="listbox"
+        x-ref="list"
+        x-show="open"
+        x-cloak
+        @htmx:after-swap="afterSwap()"
+        @click="choose($event.target.closest('[role=option]'))"
+        class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md border border-filigrana bg-pergamena shadow-lg dark:border-filigrana-night dark:bg-pergamena-panel"
+    ></ul>
+    <p class="mt-1 text-sm text-timbro dark:text-red-300" role="alert">Select a birthplace from the suggestions.</p>
+</div>
+
+
+    <div>
+        <label for="person-codice_fiscale" class="block text-sm font-medium">Codice fiscale</label>
+        <input id="person-codice_fiscale" name="codice_fiscale" type="text" value="" placeholder="e.g. RSSMRA95E05F205Z" autocomplete="off" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 font-mono dark:border-filigrana-night dark:bg-bosco-night">
+        <p class="mt-1 text-sm text-timbro dark:text-red-300" role="alert">The codice fiscale field is required.</p>
+    </div>
+
+    <div>
+        
+        <button type="submit" class="rounded-md bg-bosco px-4 py-2 font-medium text-pergamena hover:bg-salvia dark:bg-salvia-bright dark:text-bosco-night">Create</button>
+    </div>
+</form>
+
+    </div>
+
+    <nav aria-label="Feature navigation" class="mt-16 flex items-stretch justify-between gap-4 border-t border-filigrana pt-6 dark:border-filigrana-night">
+        <a href="/explore/validation-rule" class="group flex-1">
+            <span class="block font-mono text-[10px] uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">&larr; Previous</span>
+            <span class="mt-1 block font-medium text-inchiostro group-hover:text-bosco dark:text-avorio dark:group-hover:text-salvia-bright">The plain validation rule</span>
+        </a>
+
+        <a
+            href="/" data-rail="back"
+            class="hidden flex-none items-center px-4 font-mono text-xs uppercase tracking-[0.2em] text-salvia hover:text-bosco sm:flex dark:text-salvia-bright dark:hover:text-avorio"
+        >Back to the card</a>
+
+        <a href="/" class="group flex-1 text-right">
+            <span class="block font-mono text-[10px] uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">Next &rarr;</span>
+            <span class="mt-1 block font-medium text-inchiostro group-hover:text-bosco dark:text-avorio dark:group-hover:text-salvia-bright">Calculate</span>
+        </a>
+    </nav>
+</div>
+
+    </main>
+
+    <footer class="mx-auto max-w-5xl px-6 pb-10">
+        
+            <p class="text-sm text-salvia dark:text-salvia-bright">Birthplace data as of 15 Jan 2026</p>
+        
+    </footer>
+</body>
+</html>

@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="o44MGRAfWcMBFxn7DEuEuVeWgTFaL84QFISdL6d2">
+
+    <title>Codice Fiscale Studio · Rust · Birth-year resolution playground</title>
+
+    <script src="/js/theme.js"></script>
+    <link rel="stylesheet" href="/css/app.css">
+    <script src="/js/htmx.min.js" defer></script>
+    <script src="/js/alpine.min.js" defer></script>
+</head>
+<body class="min-h-screen bg-sfondo font-sans text-inchiostro dark:bg-bosco-night dark:text-avorio" hx-headers='{"X-CSRF-TOKEN": "o44MGRAfWcMBFxn7DEuEuVeWgTFaL84QFISdL6d2"}'>
+    <header class="border-b border-filigrana dark:border-filigrana-night">
+        <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-4">
+            <a
+                href="/"
+                class="flex items-center gap-3 text-lg font-semibold text-inchiostro dark:text-avorio"
+                aria-label="Back to the card"
+            >
+                
+<svg class="h-7 w-10 shrink-0" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="0.5" y="0.5" width="39" height="27" rx="4" class="fill-pergamena stroke-bosco dark:fill-pergamena-panel dark:stroke-salvia-bright" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="39" height="7.5" rx="4" class="fill-bosco dark:fill-salvia-bright" />
+    <rect x="4" y="13.5" width="20" height="2.4" rx="1.2" class="fill-salvia dark:fill-avorio" />
+    <rect x="4" y="18.5" width="14" height="2.4" rx="1.2" class="fill-filigrana dark:fill-filigrana-night" />
+</svg>
+                Codice Fiscale Studio · Rust
+            </a>
+
+            <div class="flex items-center gap-4 text-sm">
+                <a
+                    href="https://laravel-codicefiscale-showcase.onrender.com/explore/birth-date-resolver?month=&amp;day=&amp;year=&amp;max_age=&amp;birth_place_code="
+                    class="font-mono text-xs uppercase tracking-[0.15em] text-salvia hover:text-bosco dark:text-salvia-bright dark:hover:text-avorio"
+                    rel="noopener"
+                    data-twin
+                >PHP showcase &nearr;</a>
+
+                <nav class="flex items-center gap-2" aria-label="Language">
+                    
+                        
+                            <a href="/locale/en" aria-current="true" class="font-semibold">EN</a>
+                        
+                        <span class="text-filigrana dark:text-filigrana-night">/</span>
+                    
+                        
+                            <a href="/locale/it" class="text-salvia dark:text-salvia-bright">IT</a>
+                        
+                        
+                    
+                </nav>
+
+                <div class="relative" x-data="themeMenu()" @click.outside="open = false" @keydown.escape="open = false">
+                    <button
+                        type="button"
+                        class="rounded-md border border-filigrana px-2 py-1 text-salvia hover:text-bosco dark:border-filigrana-night dark:text-salvia-bright dark:hover:text-avorio"
+                        aria-haspopup="menu"
+                        :aria-expanded="open"
+                        @click="open = !open"
+                    >Theme</button>
+                    <div
+                        x-show="open"
+                        x-cloak
+                        role="menu"
+                        class="absolute right-0 z-10 mt-2 w-36 rounded-md border border-filigrana bg-pergamena py-1 shadow-lg dark:border-filigrana-night dark:bg-pergamena-panel"
+                    >
+                        
+                            <button
+                                type="button"
+                                role="menuitemradio"
+                                class="block w-full px-3 py-1.5 text-left hover:bg-filigrana/60 dark:hover:bg-bosco-night"
+                                :class="theme === 'light' ? 'font-semibold' : ''"
+                                :aria-checked="theme === 'light'"
+                                @click="choose('light')"
+                            >Light</button>
+                        
+                            <button
+                                type="button"
+                                role="menuitemradio"
+                                class="block w-full px-3 py-1.5 text-left hover:bg-filigrana/60 dark:hover:bg-bosco-night"
+                                :class="theme === 'dark' ? 'font-semibold' : ''"
+                                :aria-checked="theme === 'dark'"
+                                @click="choose('dark')"
+                            >Dark</button>
+                        
+                            <button
+                                type="button"
+                                role="menuitemradio"
+                                class="block w-full px-3 py-1.5 text-left hover:bg-filigrana/60 dark:hover:bg-bosco-night"
+                                :class="theme === 'system' ? 'font-semibold' : ''"
+                                :aria-checked="theme === 'system'"
+                                @click="choose('system')"
+                            >System</button>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-6 py-10">
+        
+<div>
+    <div class="flex items-baseline gap-2 font-mono text-xs uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">
+        <span>Quadro BD</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>6 of 9</span>
+    </div>
+
+    <div class="mt-4">
+        <h1 class="text-3xl font-semibold sm:text-4xl">Birth-year resolution playground</h1>
+        <p class="mt-2 max-w-2xl font-serif text-inchiostro/80 dark:text-avorio/80">A codice fiscale&#039;s two-digit birth year is inherently ambiguous — &quot;26&quot; could mean 1926 or 2026. Adjust the inputs below to see how the default resolver picks between the two candidates, and when it can&#039;t.</p>
+
+        
+<script src="/js/birthplace-box.js"></script>
+<div class="mt-6 max-w-2xl space-y-6">
+    <form
+        method="get"
+        action="/explore/birth-date-resolver"
+        hx-get="/explore/birth-date-resolver"
+        hx-trigger="input[target.name!='q'] delay:400ms, change delay:400ms"
+        hx-target="#resolver-result"
+        hx-swap="outerHTML"
+        hx-replace-url="true"
+        class="space-y-6"
+    >
+        <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div>
+                <label for="resolver-month" class="block text-sm font-medium">Month</label>
+                <input id="resolver-month" name="month" type="number" min="1" max="12" value="" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+            </div>
+            <div>
+                <label for="resolver-day" class="block text-sm font-medium">Day</label>
+                <input id="resolver-day" name="day" type="number" min="1" max="31" value="" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+            </div>
+            <div>
+                <label for="resolver-year" class="block text-sm font-medium">Two-digit year</label>
+                <input id="resolver-year" name="year" type="text" maxlength="2" value="" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+            </div>
+            <div>
+                <label for="resolver-max-age" class="block text-sm font-medium">Maximum plausible age</label>
+                <input id="resolver-max-age" name="max_age" type="number" min="0" value="" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+            </div>
+        </div>
+
+        
+<div class="relative" x-data="birthplaceBox()" @click.outside="open = false" @keydown.escape="open = false">
+    <label for="resolver-birth_place" class="block text-sm font-medium">Birth place</label>
+    <input type="hidden" name="birth_place_code" value="" x-ref="code">
+    <input
+        id="resolver-birth_place"
+        name="q"
+        type="text"
+        value=""
+        placeholder="Search a comune or country…"
+        autocomplete="off"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-controls="resolver-birth_place-options"
+        :aria-expanded="open"
+        class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night"
+        x-ref="input"
+        hx-get="/birthplaces"
+        hx-trigger="input changed delay:250ms, focus"
+        hx-target="#resolver-birth_place-options"
+        hx-swap="innerHTML"
+        hx-replace-url="false"
+        @input="typed()"
+        @keydown.arrow-down.prevent="move(1)"
+        @keydown.arrow-up.prevent="move(-1)"
+        @keydown.enter="pick($event)"
+    >
+    <ul
+        id="resolver-birth_place-options"
+        role="listbox"
+        x-ref="list"
+        x-show="open"
+        x-cloak
+        @htmx:after-swap="afterSwap()"
+        @click="choose($event.target.closest('[role=option]'))"
+        class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md border border-filigrana bg-pergamena shadow-lg dark:border-filigrana-night dark:bg-pergamena-panel"
+    ></ul>
+    
+</div>
+
+
+        <noscript><button type="submit" class="rounded-md bg-bosco px-4 py-2 font-medium text-pergamena dark:bg-salvia-bright dark:text-bosco-night">&rarr;</button></noscript>
+    </form>
+
+    
+    <div id="resolver-result" class="space-y-6">
+        <dl class="divide-y divide-filigrana text-sm dark:divide-filigrana-night">
+            <div class="flex justify-between gap-4 py-2">
+                <dt class="text-salvia dark:text-salvia-bright">Possible years</dt>
+                <dd class="font-mono"></dd>
+            </div>
+            <div class="flex justify-between gap-4 py-2">
+                <dt class="text-salvia dark:text-salvia-bright">Resolved birth date</dt>
+                
+                <dd class="text-timbro dark:text-red-300">No plausible date — neither candidate satisfies the maximum age, or both fall after today.</dd>
+                
+            </div>
+        </dl>
+
+        <p class="text-sm text-salvia dark:text-salvia-bright">When both candidates are otherwise equally plausible, the resolver also checks birthplace history: a birthplace valid at exactly one of the two candidate dates settles the tie. Try switching the birthplace to see this in action.</p>
+    </div>
+    
+</div>
+
+    </div>
+
+    <nav aria-label="Feature navigation" class="mt-16 flex items-stretch justify-between gap-4 border-t border-filigrana pt-6 dark:border-filigrana-night">
+        <a href="/explore/repositories" class="group flex-1">
+            <span class="block font-mono text-[10px] uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">&larr; Previous</span>
+            <span class="mt-1 block font-medium text-inchiostro group-hover:text-bosco dark:text-avorio dark:group-hover:text-salvia-bright">Repository-swap demo</span>
+        </a>
+
+        <a
+            href="/" data-rail="back"
+            class="hidden flex-none items-center px-4 font-mono text-xs uppercase tracking-[0.2em] text-salvia hover:text-bosco sm:flex dark:text-salvia-bright dark:hover:text-avorio"
+        >Back to the card</a>
+
+        <a href="/explore/birthplace-history" class="group flex-1 text-right">
+            <span class="block font-mono text-[10px] uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">Next &rarr;</span>
+            <span class="mt-1 block font-medium text-inchiostro group-hover:text-bosco dark:text-avorio dark:group-hover:text-salvia-bright">Birthplace history</span>
+        </a>
+    </nav>
+</div>
+
+    </main>
+
+    <footer class="mx-auto max-w-5xl px-6 pb-10">
+        
+            <p class="text-sm text-salvia dark:text-salvia-bright">Birthplace data as of 15 Jan 2026</p>
+        
+    </footer>
+</body>
+</html>

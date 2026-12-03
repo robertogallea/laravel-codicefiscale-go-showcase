@@ -55,7 +55,7 @@ func Index(r *web.Request) *web.Response {
 		rows.Items = append(rows.Items, Row{
 			ID:            person.ID,
 			Name:          person.FirstName + " " + person.LastName,
-			CodiceFiscale: person.CodiceFiscale,
+			CodiceFiscale: person.CodiceFiscale.String(),
 		})
 	}
 

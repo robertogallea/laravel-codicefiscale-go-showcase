@@ -1,0 +1,38 @@
+{{template "layouts.feature_page" . -}}
+
+{{define "heading"}}{{t "messages.birthplace_history.heading"}}{{end -}}
+{{define "tagline"}}{{t "messages.birthplace_history.tagline"}}{{end -}}
+
+{{define "body"}}
+<div class="mt-6 max-w-2xl space-y-8">
+    <form method="get" action="/explore/birthplace-history" class="flex flex-wrap items-end gap-4">
+        <div>
+            <label for="history-date" class="block text-sm font-medium">{{t "messages.birthplace_history.date_label"}}</label>
+            <input
+                id="history-date"
+                name="date"
+                type="date"
+                value="{{.Date}}"
+                hx-get="/explore/birthplace-history"
+                hx-trigger="input changed"
+                hx-target="#history-results"
+                hx-swap="innerHTML"
+                hx-push-url="true"
+                class="mt-1 rounded-md border border-filigrana bg-pergamena px-3 py-2 font-mono dark:border-filigrana-night dark:bg-pergamena-panel"
+            >
+        </div>
+    </form>
+
+    <div id="history-results" class="space-y-8">
+        {{block "results" .}}
+        {{template "components.birthplace_history_status" (dict "Result" .History "HeadingKey" "messages.birthplace_history.comune_section")}}
+        {{template "components.birthplace_history_status" (dict "Result" .NeverExisted "HeadingKey" "messages.birthplace_history.never_existed_section")}}
+        {{end}}
+    </div>
+
+    <aside class="rounded-md border border-filigrana px-4 py-3 text-sm dark:border-filigrana-night">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">{{t "messages.birthplace_history.rust_note_title"}}</p>
+        <p class="mt-2">{{t "messages.birthplace_history.rust_note"}}</p>
+    </aside>
+</div>
+{{end}}

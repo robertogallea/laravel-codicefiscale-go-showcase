@@ -1,0 +1,52 @@
+{{template "layouts.feature_page" . -}}
+
+{{define "heading"}}{{t "messages.people.create.heading"}}{{end -}}
+{{define "tagline"}}{{t "messages.people.create.tagline"}}{{end -}}
+
+{{define "body"}}
+{{/* The Rust page defines its errors macro on this line, which leaves an empty line. */}}
+<script src="/js/birthplace-box.js"></script>
+<form method="post" action="/people" class="mt-6 grid max-w-lg gap-4">
+    <input type="hidden" name="_token" value="{{csrfToken}}">
+
+    {{range $field := list "first_name" "last_name"}}
+        <div>
+            <label for="person-{{$field}}" class="block text-sm font-medium">{{t (print "messages.people.fields." $field)}}</label>
+            <input id="person-{{$field}}" name="{{$field}}" type="text" value="{{index $.Form.Values $field}}" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+            {{range index $.Form.Errors $field}}<p class="mt-1 text-sm text-timbro dark:text-red-300" role="alert">{{.}}</p>{{end}}
+        </div>
+    {{end}}
+
+    <div>
+        <label for="person-birth_date" class="block text-sm font-medium">{{t "messages.people.fields.birth_date"}}</label>
+        <input id="person-birth_date" name="birth_date" type="date" value="{{index .Form.Values "birth_date"}}" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+        {{range index .Form.Errors "birth_date"}}<p class="mt-1 text-sm text-timbro dark:text-red-300" role="alert">{{.}}</p>{{end}}
+    </div>
+
+    <fieldset>
+        <legend class="block text-sm font-medium">{{t "messages.people.fields.gender"}}</legend>
+        <div class="mt-1 flex gap-6">
+            {{range $option := list (list "M" "gender_male") (list "F" "gender_female")}}
+                <label class="flex items-center gap-2">
+                    <input type="radio" name="gender" value="{{index $option 0}}"{{if eq (index $.Form.Values "gender") (index $option 0)}} checked{{end}}>
+                    {{t (print "messages.people.fields." (index $option 1))}}
+                </label>
+            {{end}}
+        </div>
+        {{range index .Form.Errors "gender"}}<p class="mt-1 text-sm text-timbro dark:text-red-300" role="alert">{{.}}</p>{{end}}
+    </fieldset>
+
+    {{template "components.birthplace_box" (dict "ID" "person-birth_place" "Name" "birth_place_code" "Label" (t "messages.people.fields.birth_place") "Code" (index .Form.Values "birth_place_code") "Text" .Form.BirthPlaceLabel "Error" (.Form.FirstError "birth_place_code"))}}
+
+    <div>
+        <label for="person-codice_fiscale" class="block text-sm font-medium">{{t "messages.people.fields.codice_fiscale"}}</label>
+        <input id="person-codice_fiscale" name="codice_fiscale" type="text" value="{{index .Form.Values "codice_fiscale"}}" placeholder="{{t "messages.people.fields.codice_fiscale_placeholder"}}" autocomplete="off" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 font-mono dark:border-filigrana-night dark:bg-bosco-night">
+        {{range index .Form.Errors "codice_fiscale"}}<p class="mt-1 text-sm text-timbro dark:text-red-300" role="alert">{{.}}</p>{{end}}
+    </div>
+
+    <div>
+        {{if .Form.RateLimited}}<p class="mb-3 text-sm text-timbro dark:text-red-300" role="alert">{{t "messages.people.create.rate_limited"}}</p>{{end}}
+        <button type="submit" class="rounded-md bg-bosco px-4 py-2 font-medium text-pergamena hover:bg-salvia dark:bg-salvia-bright dark:text-bosco-night">{{t "messages.people.create.submit"}}</button>
+    </div>
+</form>
+{{end}}

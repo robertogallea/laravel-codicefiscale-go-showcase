@@ -1,0 +1,30 @@
+{{template "layouts.feature_page" . -}}
+
+{{define "heading"}}{{.Person}}{{end -}}
+{{define "tagline"}}{{end -}}
+
+{{define "body"}}
+<div class="mt-6 max-w-lg space-y-6">
+    <h2 class="text-lg font-semibold">{{t "messages.people.show.reparse_heading"}}</h2>
+    <p class="font-serif text-inchiostro/80 dark:text-avorio/80">{{t "messages.people.show.reparse_tagline"}}</p>
+
+    {{template "components.breakdown" .Reparse.Code}}
+
+    <dl class="divide-y divide-filigrana text-sm dark:divide-filigrana-night">
+        <div class="flex justify-between gap-4 py-2">
+            <dt class="text-salvia dark:text-salvia-bright">{{t "messages.decode.result.gender"}}</dt>
+            <dd>{{if eq .Reparse.Gender "M"}}{{t "messages.decode.result.gender_male"}}{{else}}{{t "messages.decode.result.gender_female"}}{{end}}</dd>
+        </div>
+        <div class="flex justify-between gap-4 py-2">
+            <dt class="text-salvia dark:text-salvia-bright">{{t "messages.decode.result.birth_date"}}</dt>
+            <dd>{{.Reparse.BirthDate}}</dd>
+        </div>
+        <div class="flex justify-between gap-4 py-2">
+            <dt class="text-salvia dark:text-salvia-bright">{{t "messages.decode.result.birth_place"}}</dt>
+            <dd>{{if .Reparse.BirthPlace}}{{.Reparse.BirthPlace}}{{else}}{{t "messages.decode.result.birth_place_unknown"}}{{end}}</dd>
+        </div>
+    </dl>
+
+    <a href="/people" class="inline-block text-sm text-salvia hover:text-bosco dark:text-salvia-bright">&larr; {{t "messages.people.back_to_list"}}</a>
+</div>
+{{end}}

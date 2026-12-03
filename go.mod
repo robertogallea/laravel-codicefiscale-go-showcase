@@ -2,7 +2,11 @@ module app
 
 go 1.27
 
-require go.laravel.com v0.1.1
+require (
+	github.com/robertogallea/laravel-codicefiscale-go v0.1.0
+	github.com/robertogallea/laravel-codicefiscale-go/codicefiscale v0.1.0
+	go.laravel.com v0.1.1
+)
 
 require (
 	github.com/cenkalti/backoff/v5 v5.0.3 // indirect

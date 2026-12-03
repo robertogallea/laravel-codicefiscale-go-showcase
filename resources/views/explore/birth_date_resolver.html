@@ -1,0 +1,64 @@
+{{template "layouts.feature_page" . -}}
+
+{{define "heading"}}{{t "messages.birth_date_resolver.heading"}}{{end -}}
+{{define "tagline"}}{{t "messages.birth_date_resolver.tagline"}}{{end -}}
+
+{{define "body"}}
+<script src="/js/birthplace-box.js"></script>
+<div class="mt-6 max-w-2xl space-y-6">
+    <form
+        method="get"
+        action="/explore/birth-date-resolver"
+        hx-get="/explore/birth-date-resolver"
+        hx-trigger="input[target.name!='q'] delay:400ms, change delay:400ms"
+        hx-target="#resolver-result"
+        hx-swap="outerHTML"
+        hx-replace-url="true"
+        class="space-y-6"
+    >
+        <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div>
+                <label for="resolver-month" class="block text-sm font-medium">{{t "messages.birth_date_resolver.month_label"}}</label>
+                <input id="resolver-month" name="month" type="number" min="1" max="12" value="{{.Playground.Month}}" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+            </div>
+            <div>
+                <label for="resolver-day" class="block text-sm font-medium">{{t "messages.birth_date_resolver.day_label"}}</label>
+                <input id="resolver-day" name="day" type="number" min="1" max="31" value="{{.Playground.Day}}" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+            </div>
+            <div>
+                <label for="resolver-year" class="block text-sm font-medium">{{t "messages.birth_date_resolver.two_digit_year_label"}}</label>
+                <input id="resolver-year" name="year" type="text" maxlength="2" value="{{.Playground.Year}}" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+            </div>
+            <div>
+                <label for="resolver-max-age" class="block text-sm font-medium">{{t "messages.birth_date_resolver.max_age_label"}}</label>
+                <input id="resolver-max-age" name="max_age" type="number" min="0" value="{{.Playground.MaxAge}}" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+            </div>
+        </div>
+
+        {{template "components.birthplace_box" (dict "ID" "resolver-birth_place" "Name" "birth_place_code" "Label" (t "messages.hero.fields.birth_place") "Code" .Playground.BirthPlaceCode "Text" .Playground.BirthPlaceLabel "Error" "")}}
+
+        <noscript><button type="submit" class="rounded-md bg-bosco px-4 py-2 font-medium text-pergamena dark:bg-salvia-bright dark:text-bosco-night">&rarr;</button></noscript>
+    </form>
+
+    {{block "result" .}}
+    <div id="resolver-result" class="space-y-6">
+        <dl class="divide-y divide-filigrana text-sm dark:divide-filigrana-night">
+            <div class="flex justify-between gap-4 py-2">
+                <dt class="text-salvia dark:text-salvia-bright">{{t "messages.birth_date_resolver.possible_years_label"}}</dt>
+                <dd class="font-mono">{{if .Playground.PossibleYears}}{{.Playground.PossibleYears}}{{end}}</dd>
+            </div>
+            <div class="flex justify-between gap-4 py-2">
+                <dt class="text-salvia dark:text-salvia-bright">{{t "messages.birth_date_resolver.resolved_date_label"}}</dt>
+                {{if .Playground.Resolved}}
+                <dd class="font-mono" data-resolved="{{.Playground.Resolved}}">{{.Playground.Resolved}}</dd>
+                {{else}}
+                <dd class="text-timbro dark:text-red-300">{{t "messages.birth_date_resolver.no_plausible_date"}}</dd>
+                {{end}}
+            </div>
+        </dl>
+
+        <p class="text-sm text-salvia dark:text-salvia-bright">{{t "messages.birth_date_resolver.tiebreak_note"}}</p>
+    </div>
+    {{end}}
+</div>
+{{end}}

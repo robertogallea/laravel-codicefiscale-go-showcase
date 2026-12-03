@@ -1,0 +1,266 @@
+
+                    <div id="decode-panel" class="mt-6">
+                        <form method="get" action="/" hx-get="/" hx-target="#decode-panel" hx-swap="outerHTML" hx-push-url="true" class="grid max-w-lg gap-4">
+                            <input type="hidden" name="mode" value="decode">
+                            <input type="hidden" name="match" value="1">
+                            <div>
+                                <label for="decode-cf" class="block text-sm font-medium">Codice fiscale</label>
+                                <input id="decode-cf" name="cf" type="text" value="RSSMRA85D12F205O" placeholder="e.g. RSSMRA95E05F205Z" autocomplete="off" spellcheck="false" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 font-mono uppercase dark:border-filigrana-night dark:bg-bosco-night">
+                            </div>
+                            <div>
+                                <button type="submit" class="rounded-md bg-bosco px-4 py-2 font-medium text-pergamena hover:bg-salvia dark:bg-salvia-bright dark:text-bosco-night">Decode</button>
+                            </div>
+                        </form>
+
+                        
+                            <div class="mt-6 space-y-4" data-decode-result>
+                                
+
+<div class="flex flex-wrap items-center gap-3" data-codice-fiscale-breakdown>
+    <div class="flex rounded-md border border-filigrana font-mono text-lg tracking-wider dark:border-filigrana-night" aria-label="RSSMRA85D12F205O">
+        
+            <span
+                class="group relative px-1.5 py-1 first:rounded-l-md last:rounded-r-md bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200"
+                data-segment="surname"
+                tabindex="0"
+                aria-describedby="tip-surname"
+            >
+                RSS
+                <span
+                    id="tip-surname"
+                    role="tooltip"
+                    class="pointer-events-none invisible absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-md bg-bosco px-3 py-2 font-sans text-xs font-normal leading-snug tracking-normal text-pergamena opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus:visible group-focus:opacity-100 dark:bg-bosco-night"
+                >Surname code — the first three consonants of the surname.</span>
+            </span>
+        
+            <span
+                class="group relative px-1.5 py-1 first:rounded-l-md last:rounded-r-md bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200"
+                data-segment="name"
+                tabindex="0"
+                aria-describedby="tip-name"
+            >
+                MRA
+                <span
+                    id="tip-name"
+                    role="tooltip"
+                    class="pointer-events-none invisible absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-md bg-bosco px-3 py-2 font-sans text-xs font-normal leading-snug tracking-normal text-pergamena opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus:visible group-focus:opacity-100 dark:bg-bosco-night"
+                >Name code — three letters taken from the first name.</span>
+            </span>
+        
+            <span
+                class="group relative px-1.5 py-1 first:rounded-l-md last:rounded-r-md bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200"
+                data-segment="date_gender"
+                tabindex="0"
+                aria-describedby="tip-date_gender"
+            >
+                85D12
+                <span
+                    id="tip-date_gender"
+                    role="tooltip"
+                    class="pointer-events-none invisible absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-md bg-bosco px-3 py-2 font-sans text-xs font-normal leading-snug tracking-normal text-pergamena opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus:visible group-focus:opacity-100 dark:bg-bosco-night"
+                >Birth year, month, and day — the day is offset by 40 for a female birth date.</span>
+            </span>
+        
+            <span
+                class="group relative px-1.5 py-1 first:rounded-l-md last:rounded-r-md bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200"
+                data-segment="birthplace"
+                tabindex="0"
+                aria-describedby="tip-birthplace"
+            >
+                F205
+                <span
+                    id="tip-birthplace"
+                    role="tooltip"
+                    class="pointer-events-none invisible absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-md bg-bosco px-3 py-2 font-sans text-xs font-normal leading-snug tracking-normal text-pergamena opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus:visible group-focus:opacity-100 dark:bg-bosco-night"
+                >Birthplace code — the cadastral code of the comune or country of birth.</span>
+            </span>
+        
+            <span
+                class="group relative px-1.5 py-1 first:rounded-l-md last:rounded-r-md bg-rose-100 text-rose-800 dark:bg-rose-900 dark:text-rose-200"
+                data-segment="checksum"
+                tabindex="0"
+                aria-describedby="tip-checksum"
+            >
+                O
+                <span
+                    id="tip-checksum"
+                    role="tooltip"
+                    class="pointer-events-none invisible absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-md bg-bosco px-3 py-2 font-sans text-xs font-normal leading-snug tracking-normal text-pergamena opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus:visible group-focus:opacity-100 dark:bg-bosco-night"
+                >Check character — computed from the other 15, used to detect typos.</span>
+            </span>
+        
+    </div>
+
+    <button
+        type="button"
+        class="rounded-md border border-filigrana px-3 py-1 text-sm text-salvia hover:text-bosco dark:border-filigrana-night dark:text-salvia-bright dark:hover:text-avorio"
+        x-data="{ copied: false }"
+        @click="navigator.clipboard.writeText('RSSMRA85D12F205O'); copied = true; setTimeout(() => copied = false, 1500)"
+    >
+        <span x-show="!copied">Copy</span>
+        <span x-show="copied" x-cloak>Copied!</span>
+    </button>
+</div>
+
+                                <dl class="max-w-lg divide-y divide-filigrana text-sm dark:divide-filigrana-night">
+                                    <div class="flex justify-between gap-4 py-2">
+                                        <dt class="text-salvia dark:text-salvia-bright">Gender</dt>
+                                        <dd data-decoded="gender">Male</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-4 py-2">
+                                        <dt class="text-salvia dark:text-salvia-bright">Birth date</dt>
+                                        <dd data-decoded="birth_date">1985-04-12</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-4 py-2">
+                                        <dt class="text-salvia dark:text-salvia-bright">Birth place</dt>
+                                        <dd data-decoded="birth_place">Milano</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-4 py-2">
+                                        <dt class="text-salvia dark:text-salvia-bright">Omocodia variant</dt>
+                                        <dd data-decoded="omocodia" data-omocodia="false">No</dd>
+                                    </div>
+                                </dl>
+                                <div class="max-w-lg" data-match-toggle>
+                                    <a
+                                        href="/?mode=decode&amp;cf=RSSMRA85D12F205O"
+                                        hx-get="/?mode=decode&amp;cf=RSSMRA85D12F205O"
+                                        hx-target="#decode-panel"
+                                        hx-swap="outerHTML"
+                                        hx-push-url="true"
+                                        role="switch"
+                                        aria-checked="true"
+                                        class="inline-flex items-center gap-3 text-sm font-medium"
+                                    >
+                                        <span aria-hidden="true" class="relative h-5 w-9 rounded-full bg-bosco dark:bg-salvia-bright">
+                                            <span class="absolute top-0.5 h-4 w-4 rounded-full bg-pergamena left-[1.125rem]"></span>
+                                        </span>
+                                        Also check against a person
+                                    </a>
+                                </div>
+
+                                
+                                    <form method="post" action="/decode/match" hx-post="/decode/match" hx-target="#decode-panel" hx-swap="outerHTML" class="grid max-w-lg gap-4" data-match-form>
+                                        <input type="hidden" name="_token" value="o44MGRAfWcMBFxn7DEuEuVeWgTFaL84QFISdL6d2">
+                                        <input type="hidden" name="cf" value="RSSMRA85D12F205O">
+
+                                        
+                                            <div>
+                                                <label for="match-first_name" class="block text-sm font-medium">First name</label>
+                                                <input id="match-first_name" name="first_name" type="text" value="Mario" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+                                            </div>
+                                        
+                                            <div>
+                                                <label for="match-last_name" class="block text-sm font-medium">Last name</label>
+                                                <input id="match-last_name" name="last_name" type="text" value="Rossi" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+                                            </div>
+                                        
+
+                                        <div>
+                                            <label for="match-birth_date" class="block text-sm font-medium">Birth date</label>
+                                            <input id="match-birth_date" name="birth_date" type="date" value="1985-04-12" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+                                            
+                                        </div>
+
+                                        <fieldset>
+                                            <legend class="block text-sm font-medium">Gender</legend>
+                                            <div class="mt-1 flex gap-6">
+                                                
+                                                    <label class="flex items-center gap-2">
+                                                        <input type="radio" name="gender" value="" >
+                                                        Unspecified
+                                                    </label>
+                                                
+                                                    <label class="flex items-center gap-2">
+                                                        <input type="radio" name="gender" value="M" checked>
+                                                        Male
+                                                    </label>
+                                                
+                                                    <label class="flex items-center gap-2">
+                                                        <input type="radio" name="gender" value="F" >
+                                                        Female
+                                                    </label>
+                                                
+                                            </div>
+                                        </fieldset>
+
+                                        
+<div class="relative" x-data="birthplaceBox()" @click.outside="open = false" @keydown.escape="open = false">
+    <label for="match-birth_place" class="block text-sm font-medium">Birth place</label>
+    <input type="hidden" name="birth_place_code" value="F205" x-ref="code">
+    <input
+        id="match-birth_place"
+        name="q"
+        type="text"
+        value="Milano (F205)"
+        placeholder="Search a comune or country…"
+        autocomplete="off"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-controls="match-birth_place-options"
+        :aria-expanded="open"
+        class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night"
+        x-ref="input"
+        hx-get="/birthplaces"
+        hx-trigger="input changed delay:250ms, focus"
+        hx-target="#match-birth_place-options"
+        hx-swap="innerHTML"
+        hx-replace-url="false"
+        @input="typed()"
+        @keydown.arrow-down.prevent="move(1)"
+        @keydown.arrow-up.prevent="move(-1)"
+        @keydown.enter="pick($event)"
+    >
+    <ul
+        id="match-birth_place-options"
+        role="listbox"
+        x-ref="list"
+        x-show="open"
+        x-cloak
+        @htmx:after-swap="afterSwap()"
+        @click="choose($event.target.closest('[role=option]'))"
+        class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md border border-filigrana bg-pergamena shadow-lg dark:border-filigrana-night dark:bg-pergamena-panel"
+    ></ul>
+    
+</div>
+
+
+                                        <div>
+                                            <button type="submit" class="rounded-md bg-bosco px-4 py-2 font-medium text-pergamena hover:bg-salvia dark:bg-salvia-bright dark:text-bosco-night">Check</button>
+                                        </div>
+                                    </form>
+
+                                    
+                                        <dl class="max-w-lg divide-y divide-filigrana text-sm dark:divide-filigrana-night" data-match-result>
+                                            
+                                                <div class="flex justify-between gap-4 py-2" data-match-field="first_name">
+                                                    <dt class="text-salvia dark:text-salvia-bright">First name</dt>
+                                                    <dd data-match-status="matched" class="rounded-full px-2 py-0.5 text-xs font-medium bg-bosco/15 text-bosco dark:text-salvia-bright">Matched</dd>
+                                                </div>
+                                            
+                                                <div class="flex justify-between gap-4 py-2" data-match-field="last_name">
+                                                    <dt class="text-salvia dark:text-salvia-bright">Last name</dt>
+                                                    <dd data-match-status="matched" class="rounded-full px-2 py-0.5 text-xs font-medium bg-bosco/15 text-bosco dark:text-salvia-bright">Matched</dd>
+                                                </div>
+                                            
+                                                <div class="flex justify-between gap-4 py-2" data-match-field="birth_date">
+                                                    <dt class="text-salvia dark:text-salvia-bright">Birth date</dt>
+                                                    <dd data-match-status="matched" class="rounded-full px-2 py-0.5 text-xs font-medium bg-bosco/15 text-bosco dark:text-salvia-bright">Matched</dd>
+                                                </div>
+                                            
+                                                <div class="flex justify-between gap-4 py-2" data-match-field="birth_place">
+                                                    <dt class="text-salvia dark:text-salvia-bright">Birth place</dt>
+                                                    <dd data-match-status="matched" class="rounded-full px-2 py-0.5 text-xs font-medium bg-bosco/15 text-bosco dark:text-salvia-bright">Matched</dd>
+                                                </div>
+                                            
+                                                <div class="flex justify-between gap-4 py-2" data-match-field="gender">
+                                                    <dt class="text-salvia dark:text-salvia-bright">Gender</dt>
+                                                    <dd data-match-status="matched" class="rounded-full px-2 py-0.5 text-xs font-medium bg-bosco/15 text-bosco dark:text-salvia-bright">Matched</dd>
+                                                </div>
+                                            
+                                        </dl>
+                                    
+                                
+                            </div>
+                        
+                    </div>
+                    

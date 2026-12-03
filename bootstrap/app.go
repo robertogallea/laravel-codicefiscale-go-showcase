@@ -6,6 +6,7 @@ import (
 	"context"
 	"html/template"
 
+	laravelcf "github.com/robertogallea/laravel-codicefiscale-go"
 	laravel "go.laravel.com"
 	"go.laravel.com/config"
 	"go.laravel.com/db"
@@ -44,6 +45,8 @@ func Options() laravel.Options {
 		ViewFuncs: func(ctx context.Context) template.FuncMap {
 			return locale.Funcs(func() locale.Locale { return locale.From(ctx) })
 		},
+
+		Packages: []laravel.Package{laravelcf.New()},
 
 		Drivers:    []db.Driver{sqlite.Driver},
 		Migrations: migrations.All,

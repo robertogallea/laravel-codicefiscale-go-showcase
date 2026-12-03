@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="o44MGRAfWcMBFxn7DEuEuVeWgTFaL84QFISdL6d2">
+
+    <title>Codice Fiscale Studio · Rust · Repository-swap demo</title>
+
+    <script src="/js/theme.js"></script>
+    <link rel="stylesheet" href="/css/app.css">
+    <script src="/js/htmx.min.js" defer></script>
+    <script src="/js/alpine.min.js" defer></script>
+</head>
+<body class="min-h-screen bg-sfondo font-sans text-inchiostro dark:bg-bosco-night dark:text-avorio" hx-headers='{"X-CSRF-TOKEN": "o44MGRAfWcMBFxn7DEuEuVeWgTFaL84QFISdL6d2"}'>
+    <header class="border-b border-filigrana dark:border-filigrana-night">
+        <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-4">
+            <a
+                href="/"
+                class="flex items-center gap-3 text-lg font-semibold text-inchiostro dark:text-avorio"
+                aria-label="Back to the card"
+            >
+                
+<svg class="h-7 w-10 shrink-0" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="0.5" y="0.5" width="39" height="27" rx="4" class="fill-pergamena stroke-bosco dark:fill-pergamena-panel dark:stroke-salvia-bright" stroke-width="1" />
+    <rect x="0.5" y="0.5" width="39" height="7.5" rx="4" class="fill-bosco dark:fill-salvia-bright" />
+    <rect x="4" y="13.5" width="20" height="2.4" rx="1.2" class="fill-salvia dark:fill-avorio" />
+    <rect x="4" y="18.5" width="14" height="2.4" rx="1.2" class="fill-filigrana dark:fill-filigrana-night" />
+</svg>
+                Codice Fiscale Studio · Rust
+            </a>
+
+            <div class="flex items-center gap-4 text-sm">
+                <a
+                    href="https://laravel-codicefiscale-showcase.onrender.com/explore/repositories?repository=real"
+                    class="font-mono text-xs uppercase tracking-[0.15em] text-salvia hover:text-bosco dark:text-salvia-bright dark:hover:text-avorio"
+                    rel="noopener"
+                    data-twin
+                >PHP showcase &nearr;</a>
+
+                <nav class="flex items-center gap-2" aria-label="Language">
+                    
+                        
+                            <a href="/locale/en" aria-current="true" class="font-semibold">EN</a>
+                        
+                        <span class="text-filigrana dark:text-filigrana-night">/</span>
+                    
+                        
+                            <a href="/locale/it" class="text-salvia dark:text-salvia-bright">IT</a>
+                        
+                        
+                    
+                </nav>
+
+                <div class="relative" x-data="themeMenu()" @click.outside="open = false" @keydown.escape="open = false">
+                    <button
+                        type="button"
+                        class="rounded-md border border-filigrana px-2 py-1 text-salvia hover:text-bosco dark:border-filigrana-night dark:text-salvia-bright dark:hover:text-avorio"
+                        aria-haspopup="menu"
+                        :aria-expanded="open"
+                        @click="open = !open"
+                    >Theme</button>
+                    <div
+                        x-show="open"
+                        x-cloak
+                        role="menu"
+                        class="absolute right-0 z-10 mt-2 w-36 rounded-md border border-filigrana bg-pergamena py-1 shadow-lg dark:border-filigrana-night dark:bg-pergamena-panel"
+                    >
+                        
+                            <button
+                                type="button"
+                                role="menuitemradio"
+                                class="block w-full px-3 py-1.5 text-left hover:bg-filigrana/60 dark:hover:bg-bosco-night"
+                                :class="theme === 'light' ? 'font-semibold' : ''"
+                                :aria-checked="theme === 'light'"
+                                @click="choose('light')"
+                            >Light</button>
+                        
+                            <button
+                                type="button"
+                                role="menuitemradio"
+                                class="block w-full px-3 py-1.5 text-left hover:bg-filigrana/60 dark:hover:bg-bosco-night"
+                                :class="theme === 'dark' ? 'font-semibold' : ''"
+                                :aria-checked="theme === 'dark'"
+                                @click="choose('dark')"
+                            >Dark</button>
+                        
+                            <button
+                                type="button"
+                                role="menuitemradio"
+                                class="block w-full px-3 py-1.5 text-left hover:bg-filigrana/60 dark:hover:bg-bosco-night"
+                                :class="theme === 'system' ? 'font-semibold' : ''"
+                                :aria-checked="theme === 'system'"
+                                @click="choose('system')"
+                            >System</button>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-6 py-10">
+        
+<div>
+    <div class="flex items-baseline gap-2 font-mono text-xs uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">
+        <span>Quadro RS</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>5 of 9</span>
+    </div>
+
+    <div class="mt-4">
+        <h1 class="text-3xl font-semibold sm:text-4xl">Swap birthplace repositories</h1>
+        <p class="mt-2 max-w-2xl font-serif text-inchiostro/80 dark:text-avorio/80">The same fixed code below is resolved through two different implementations of the same BirthPlaceRepository contract — proof that generation, validation, and parsing never depend on any one data source.</p>
+
+        
+<div class="mt-6 max-w-2xl space-y-6">
+    <p role="note" class="rounded-md border border-filigrana bg-pergamena px-4 py-3 text-sm dark:border-filigrana-night dark:bg-pergamena-panel">The Demo repository is a hand-authored fixture — Atlantis, Narnia, Wakanda — that exists only on this page, to prove the repository contract is swappable. It is never used anywhere else in this app: Calculate and Decode always use the Real repository.</p>
+
+    <div class="text-sm">
+        <span class="text-salvia dark:text-salvia-bright">Demonstration code:</span>
+        <span class="font-mono" data-demonstration-code>RSSMRA95E05X001A</span>
+    </div>
+
+    <div role="radiogroup" aria-label="Birthplace repository" class="inline-flex overflow-hidden rounded-md border border-filigrana text-sm dark:border-filigrana-night">
+        
+            <a
+                href="/explore/repositories?repository=real"
+                role="radio"
+                data-repository="real" aria-checked="true"
+                class="px-4 py-2 bg-bosco text-pergamena dark:bg-salvia-bright dark:text-bosco-night"
+            >Real repository (ANPR/MAECI data)</a>
+        
+            <a
+                href="/explore/repositories?repository=demo"
+                role="radio"
+                data-repository="demo" aria-checked="false"
+                class="px-4 py-2 hover:bg-filigrana/40 dark:hover:bg-pergamena-panel"
+            >Demo repository (fictional places)</a>
+        
+    </div>
+
+    
+        <div class="max-w-lg rounded-md border border-timbro bg-timbro/10 px-4 py-3 text-timbro dark:border-red-300 dark:text-red-300" role="alert" data-decode-error>The encoded birthplace code isn&#039;t recognized.</div>
+    
+</div>
+
+    </div>
+
+    <nav aria-label="Feature navigation" class="mt-16 flex items-stretch justify-between gap-4 border-t border-filigrana pt-6 dark:border-filigrana-night">
+        <a href="/explore/omocodia" class="group flex-1">
+            <span class="block font-mono text-[10px] uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">&larr; Previous</span>
+            <span class="mt-1 block font-medium text-inchiostro group-hover:text-bosco dark:text-avorio dark:group-hover:text-salvia-bright">Omocodia playground</span>
+        </a>
+
+        <a
+            href="/" data-rail="back"
+            class="hidden flex-none items-center px-4 font-mono text-xs uppercase tracking-[0.2em] text-salvia hover:text-bosco sm:flex dark:text-salvia-bright dark:hover:text-avorio"
+        >Back to the card</a>
+
+        <a href="/explore/birth-date-resolver" class="group flex-1 text-right">
+            <span class="block font-mono text-[10px] uppercase tracking-[0.2em] text-salvia dark:text-salvia-bright">Next &rarr;</span>
+            <span class="mt-1 block font-medium text-inchiostro group-hover:text-bosco dark:text-avorio dark:group-hover:text-salvia-bright">Birth-year resolution playground</span>
+        </a>
+    </nav>
+</div>
+
+    </main>
+
+    <footer class="mx-auto max-w-5xl px-6 pb-10">
+        
+            <p class="text-sm text-salvia dark:text-salvia-bright">Birthplace data as of 15 Jan 2026</p>
+        
+    </footer>
+</body>
+</html>

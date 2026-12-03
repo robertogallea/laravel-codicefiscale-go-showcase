@@ -1,0 +1,92 @@
+
+                    <div id="calculate-panel" class="mt-6">
+                        <form method="post" action="/calculate" hx-post="/calculate" hx-target="#calculate-panel" hx-swap="outerHTML" class="grid max-w-lg gap-4">
+                            <input type="hidden" name="_token" value="o44MGRAfWcMBFxn7DEuEuVeWgTFaL84QFISdL6d2">
+
+                            
+                                <div>
+                                    <label for="calculate-first_name" class="block text-sm font-medium">First name</label>
+                                    <input id="calculate-first_name" name="first_name" type="text" value="Mario" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+                                    
+                                </div>
+                            
+                                <div>
+                                    <label for="calculate-last_name" class="block text-sm font-medium">Last name</label>
+                                    <input id="calculate-last_name" name="last_name" type="text" value="Rossi" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+                                    
+                                </div>
+                            
+
+                            <div>
+                                <label for="calculate-birth_date" class="block text-sm font-medium">Birth date</label>
+                                <input id="calculate-birth_date" name="birth_date" type="date" value="1985-04-12" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night">
+                                
+                            </div>
+
+                            <fieldset>
+                                <legend class="block text-sm font-medium">Gender</legend>
+                                <div class="mt-1 flex gap-6">
+                                    
+                                        <label class="flex items-center gap-2">
+                                            <input type="radio" name="gender" value="M" checked>
+                                            Male
+                                        </label>
+                                    
+                                        <label class="flex items-center gap-2">
+                                            <input type="radio" name="gender" value="F" >
+                                            Female
+                                        </label>
+                                    
+                                </div>
+                                
+                            </fieldset>
+
+                            
+<div class="relative" x-data="birthplaceBox()" @click.outside="open = false" @keydown.escape="open = false">
+    <label for="calculate-birth_place" class="block text-sm font-medium">Birth place</label>
+    <input type="hidden" name="birth_place_code" value="xx" x-ref="code">
+    <input
+        id="calculate-birth_place"
+        name="q"
+        type="text"
+        value=""
+        placeholder="Search a comune or country…"
+        autocomplete="off"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-controls="calculate-birth_place-options"
+        :aria-expanded="open"
+        class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 dark:border-filigrana-night dark:bg-bosco-night"
+        x-ref="input"
+        hx-get="/birthplaces"
+        hx-trigger="input changed delay:250ms, focus"
+        hx-target="#calculate-birth_place-options"
+        hx-swap="innerHTML"
+        hx-replace-url="false"
+        @input="typed()"
+        @keydown.arrow-down.prevent="move(1)"
+        @keydown.arrow-up.prevent="move(-1)"
+        @keydown.enter="pick($event)"
+    >
+    <ul
+        id="calculate-birth_place-options"
+        role="listbox"
+        x-ref="list"
+        x-show="open"
+        x-cloak
+        @htmx:after-swap="afterSwap()"
+        @click="choose($event.target.closest('[role=option]'))"
+        class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md border border-filigrana bg-pergamena shadow-lg dark:border-filigrana-night dark:bg-pergamena-panel"
+    ></ul>
+    <p class="mt-1 text-sm text-timbro dark:text-red-300" role="alert">Select a birthplace from the suggestions.</p>
+</div>
+
+
+                            <div>
+                                <button type="submit" class="rounded-md bg-bosco px-4 py-2 font-medium text-pergamena hover:bg-salvia dark:bg-salvia-bright dark:text-bosco-night">Generate</button>
+                            </div>
+                        </form>
+
+                        
+                    </div>
+                    

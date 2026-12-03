@@ -1,0 +1,19 @@
+
+                    <div id="decode-panel" class="mt-6">
+                        <form method="get" action="/" hx-get="/" hx-target="#decode-panel" hx-swap="outerHTML" hx-push-url="true" class="grid max-w-lg gap-4">
+                            <input type="hidden" name="mode" value="decode">
+                            
+                            <div>
+                                <label for="decode-cf" class="block text-sm font-medium">Codice fiscale</label>
+                                <input id="decode-cf" name="cf" type="text" value="NOTACODE" placeholder="e.g. RSSMRA95E05F205Z" autocomplete="off" spellcheck="false" class="mt-1 block w-full rounded-md border border-filigrana bg-sfondo px-3 py-2 font-mono uppercase dark:border-filigrana-night dark:bg-bosco-night">
+                            </div>
+                            <div>
+                                <button type="submit" class="rounded-md bg-bosco px-4 py-2 font-medium text-pergamena hover:bg-salvia dark:bg-salvia-bright dark:text-bosco-night">Decode</button>
+                            </div>
+                        </form>
+
+                        
+                            <div class="mt-6 max-w-lg rounded-md border border-timbro bg-timbro/10 px-4 py-3 text-timbro dark:border-red-300 dark:text-red-300" role="alert" data-decode-error>This is not a well-formed codice fiscale (wrong length or characters).</div>
+                        
+                    </div>
+                    

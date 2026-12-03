@@ -80,6 +80,16 @@ func Translate(locale Locale, key string, replacements ...any) string {
 	return out.String()
 }
 
+// FormatDate is a date as the locale writes it in the footer: `15 Jan 2026`,
+// `15 gen 2026`.
+func FormatDate(locale Locale, year, month, day int) string {
+	return Translate(locale, "messages.date.format",
+		"day", day,
+		"month", Translate(locale, "messages.date.month."+fmt.Sprint(month)),
+		"year", year,
+	)
+}
+
 func isNameByte(b byte) bool {
 	return b >= 'a' && b <= 'z' || b >= 'A' && b <= 'Z' || b >= '0' && b <= '9' || b == '_'
 }
@@ -90,12 +100,20 @@ func isNameByte(b byte) bool {
 // template.HTML so html/template does not escape it a second time.
 var escaper = strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`, "&quot;", "'", "&#039;")
 
+// Escape is text escaped the way the Rust showcase's template engine escapes
+// it, as template.HTML so that html/template does not escape it again. A value
+// that comes from data (a name, a place, a message) goes to the views through
+// it, so an apostrophe is `&#039;` as on the Rust pages.
+func Escape(text string) template.HTML {
+	return template.HTML(escaper.Replace(text))
+}
+
 // Funcs returns the view functions of the translator: `t`, as in
 // `{{t "messages.nav.prev"}}` or `{{t "messages.nav.quadro" "code" .Code}}`.
 func Funcs(locale func() Locale) template.FuncMap {
 	return template.FuncMap{
 		"t": func(key string, replacements ...any) template.HTML {
-			return template.HTML(escaper.Replace(Translate(locale(), key, replacements...)))
+			return Escape(Translate(locale(), key, replacements...))
 		},
 	}
 }
